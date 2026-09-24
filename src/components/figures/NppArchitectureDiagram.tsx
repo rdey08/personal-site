@@ -13,7 +13,13 @@
 // identical encoders, which is not what the model does.
 const INPUTS = [
   { label: "Biomass history", detail: "2 steps", encoder: true, y: 45 },
-  { label: "Precipitation", detail: "32 days", encoder: true, y: 115 },
+  // Two 16-day totals since the 2026-09-14 retrain, not 32 daily values.
+  {
+    label: "Precipitation",
+    detail: "2 × 16-day totals",
+    encoder: true,
+    y: 115,
+  },
   { label: "Grazing pressure", detail: "32 days", encoder: true, y: 185 },
   { label: "Land cover", detail: "static, 6-dim", encoder: false, y: 255 },
 ];

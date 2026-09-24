@@ -8,20 +8,29 @@
 //
 // Every figure is the pooled metric over the full held-out test split (14,747
 // records, 3,687 pixels) for the biomass-change target, quoted to three
-// decimals from per_model_metrics.csv. The best row is the one WITHOUT the
-// collar branch, which is the point of the table.
+// decimals from the 2026-09-14 retrain (rain as two 16-day totals): the
+// ALL_TEST row of each model's plots/npp_diff/<stem>/summary.csv in the lab
+// repo. That run's per_model_metrics.csv was lost in a rebase; the surviving
+// copy of that file is the superseded daily-rain run, so do not quote it.
+// The best row is the one WITHOUT the collar branch, which is the point of the
+// table. Labels spell out every input because the set is not a strict ladder:
+// the best model drops grazing pressure and adds land cover.
 
 const ROWS = [
   { inputs: "Biomass history only", mae: "1.165", r2: "0.364" },
-  { inputs: "Plus precipitation", mae: "0.550", r2: "0.888" },
-  { inputs: "Plus grazing pressure", mae: "0.524", r2: "0.900" },
+  { inputs: "History + precipitation", mae: "0.559", r2: "0.893" },
   {
-    inputs: "Plus land cover, no collar",
+    inputs: "History + precipitation + grazing",
+    mae: "0.537",
+    r2: "0.897",
+  },
+  {
+    inputs: "History + precipitation + land cover",
     mae: "0.447",
     r2: "0.932",
     best: true,
   },
-  { inputs: "All four inputs", mae: "0.489", r2: "0.921" },
+  { inputs: "All four inputs", mae: "0.499", r2: "0.918" },
 ];
 
 export function NppResultsTable() {

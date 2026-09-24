@@ -5,15 +5,16 @@ role: Machine Learning Research Assistant (Senior Thesis)
 org: KDD Lab, New Mexico State University
 period: { start: "2025-09", end: "present" }
 summary:
-  Multi-branch LSTMs that fuse satellite biomass history, on-ranch rainfall,
-  collar-derived grazing pressure, and static land cover to predict herbaceous
-  biomass and its period-over-period change on two grazed pastures, raising
-  biomass-change R² from 0.36 to 0.93.
+  Multi-branch LSTMs combining satellite biomass history, on-ranch rainfall,
+  collar-derived grazing pressure and land cover to predict rangeland
+  herbaceous biomass change. On held-out pixels from one 2025 season, adding
+  rainfall and land cover raised R² from 0.36 to 0.93; grazing pressure did
+  not improve it.
 methods:
   [
     LSTM,
     multi-modal fusion,
-    temporal encoding,
+    sequence modeling,
     remote sensing,
     time-series regression,
   ]
@@ -33,77 +34,90 @@ the interesting behavior is in how they interact.
 
 Two targets are modeled: the **standing herbaceous biomass** in a given period,
 and the **change in that biomass** from the previous period. The second is the
-harder and the more useful of the two, and it is the one reported here.
+harder of the two. Biomass this period is close to biomass last period, so
+simply carrying the last value forward already predicts the standing amount
+well; the change is where a model has to earn its accuracy, and it is the one
+reported here.
 
 ## Data
 
-Two grazed pastures on a ranch near Animas, New Mexico, across the 2025 season.
-Four input groups feed the model:
+Grazed rangeland on a working ranch near Animas, New Mexico, over the 2025
+grazing season, mostly April to September. Two pastures are modeled, but over
+98% of the pixels fall in one of them, so in practice this is a single-pasture
+study. Four input groups feed the model:
 
 - **Satellite biomass history**, from 16-day RAP herbaceous above-ground
   biomass composites.
-- **Precipitation**, a daily on-ranch weather station series, supplied as the
-  32-day window ending the day before each prediction.
-- **Grazing pressure**, derived from GPS collars combined with collar behavior
-  classification, as animal grazing-days per pixel over the same 32-day window.
+- **Precipitation**, from a daily on-ranch rain gauge, summed into two 16-day
+  totals covering the 32 days before each prediction date.
+- **Grazing pressure**, derived from GPS collars and the collars' own
+  grazing-behavior codes, as animal grazing-days per pixel for each of the same
+  32 days.
 - **Land cover**, six static fractional-cover bands per pixel.
 
 The full pixel-by-period grid is **1.27 million records**, one record being a
 single roughly 30 m pixel on a single 16-day date. Because most of that grid is
 ground that never saw an animal, models are trained and evaluated on the
-**74,374 records with grazing activity** in their trailing window. Every number
-below is on that filtered set.
+**74,374 records with grazing activity** in their trailing window, about 6% of
+the grid. Every number below is on that filtered set.
 
 ## Approach
 
 Rather than flattening every input into one feature vector, the model uses a
 **multi-branch design**: the three sequence inputs each get their own LSTM
-encoder, so a rainfall series and a grazing-intensity series are read on their
-own terms instead of being concatenated early and lossily. Land cover is static
-per pixel, so it carries no temporal structure to encode and is passed straight
-into the fusion step. The branches meet late, at a two-layer head, which is
-where the network learns how the signals combine.
+encoder, so each is read at its own length and cadence. Land cover is static per
+pixel, so it carries no temporal structure to encode and is passed straight
+into the fusion step. The branches meet late, at a two-layer head. This is a
+design choice rather than a tested advantage: no experiment here compares it
+against a single encoder on the same inputs.
 
 <figure>
   <NppArchitectureDiagram />
   <figcaption>
-    Three sequence inputs are read by their own LSTM encoder; static land cover
-    bypasses the recurrent path entirely. The branches fuse late, so the network
-    learns how the signals combine instead of forcing an early concatenation.
+    Three sequence inputs are each read by their own LSTM encoder; static land
+    cover bypasses the recurrent path entirely. The final encoder states and the
+    cover values are concatenated and passed to a two-layer head.
   </figcaption>
 </figure>
 
-Ten models in all: five input combinations, each trained against both targets,
-forming a ladder where each rung adds one input group.
+Ten models in all: five input combinations, from biomass history alone up to
+all four inputs, each trained against both targets.
 
 ## Results
 
-On a held-out test split of 14,747 records, for the biomass-change target:
+On 14,747 held-out records (3,687 pixels), for the biomass-change target:
 
 <NppResultsTable />
 
-Reading the ladder:
+Reading the table:
 
-- **Rainfall does most of the work.** Adding it to a history-only model moves
-  R² from 0.364 to 0.888, by far the largest single jump.
-- **Land cover is the surprise.** It is the second most valuable input despite
-  being the one input with no encoder at all, lifting R² a further 0.044.
-- **Grazing pressure adds no measurable improvement.** The best model, at
+- **Rainfall gives by far the largest jump**, moving R² from 0.364 to 0.893.
+  There is a catch: rainfall comes from a single ranch gauge, so every pixel on
+  a given date receives the same rainfall input, which also tells the model
+  which 16-day period it is predicting. The gain reflects rainfall and seasonal
+  timing together, and this data cannot separate them.
+- **Land cover is the surprise.** It is the second largest gain despite being
+  the one input with no encoder at all, lifting R² a further 0.039. Part of that
+  gain may be the model recognizing places: under a random pixel split, a
+  pixel's six cover values act as a near-unique fingerprint.
+- **Grazing pressure did not improve accuracy.** The best model, at
   **R² 0.932**, is the one without the collar-derived branch; adding it back
-  moves R² to 0.921, a difference small enough to sit inside run-to-run noise.
+  gives 0.918. Each model was trained once, so whether that gap exceeds
+  seed-to-seed variation is untested.
 
 ## What this shows
 
-The headline is methodological as much as ecological. Giving each sequence
-input its own temporal encoder and fusing late is what moved biomass-change R²
-from 0.36 to 0.93. But the two most interesting findings both cut against
-intuition: the input that needed no temporal encoder at all turned out to be
-the second most valuable, and cattle-location data, for all its obvious appeal
-in a grazing study, carried no signal that rainfall and land cover had not
-already explained.
+The two most interesting findings both cut against intuition: the input that
+needed no temporal encoder at all turned out to be the second most valuable,
+and cattle-location data, for all its obvious appeal in a grazing study, did not
+add accuracy once rainfall and land cover were in the model.
 
-Two caveats worth stating plainly. The test split is random by pixel within a
-single 2025 season, so every date appears in both training and test data; the
-results speak to spatial generalization, not to an unseen year. And the
-grazing-pressure finding rests on a difference of about 0.011 R² from a single
-training run, which makes it suggestive rather than settled.
+The limits, stated plainly:
+
+- **One season, one ranch, essentially one pasture.**
+- **The split is random by pixel.** Every test date also appears in training,
+  and most test pixels sit next to a training pixel. The results speak to
+  filling in unsampled pixels within a season, not to an unseen year or place.
+- **One training run per model.**
+- **Only grazed pixel-periods**, about 6% of the full grid.
+- **One rain gauge**, so rainfall's effect cannot be separated from timing.
