@@ -209,8 +209,11 @@ export function SiteAnimations() {
         // alive for back-and-forth scrubbing.
         const lead = q('[data-gsap="lead"]');
         if (lead.length > 0) {
+          // aria: "none": the words stay real text in reading order, so no
+          // aria-label is needed, and one on a <p> is prohibited ARIA.
           const leadSplit = SplitText.create(lead[0].querySelectorAll("p"), {
             type: "words",
+            aria: "none",
           });
           splits.push(leadSplit);
           gsap.from(leadSplit.words, {
