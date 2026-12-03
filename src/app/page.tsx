@@ -25,6 +25,7 @@ import {
   GitHubIcon,
   LinkedInIcon,
   MailIcon,
+  OrcidIcon,
 } from "@/components/icons";
 
 const heroLink =
@@ -136,6 +137,17 @@ export default function Home() {
                 <LinkedInIcon />
                 LinkedIn
               </a>
+              {site.meta.links.orcid && (
+                <a
+                  href={site.meta.links.orcid}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  className={heroLink}
+                >
+                  <OrcidIcon />
+                  ORCID
+                </a>
+              )}
               <ObfuscatedEmail email={site.meta.email} className={heroLink}>
                 <MailIcon />
                 Email
