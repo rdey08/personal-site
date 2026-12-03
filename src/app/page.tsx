@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   getNews,
@@ -61,12 +60,20 @@ export default function Home() {
           <figure className="relative shrink-0 pl-5 sm:pl-6">
             <div className="sd-drift">
               <div className="place-print relative w-56 rounded-[6px] border border-line-strong bg-paper-raised p-2.5 shadow-[var(--shadow-print)] sm:w-64 lg:w-72 xl:w-80">
-                <Image
-                  src="/images/headshot-1280.webp"
+                {/* The LCP image. A hand-rolled srcset rather than next/image:
+                    with images.unoptimized it would emit a bare <img> with no
+                    srcset, serving the 1280 file into a box at most 300 CSS px
+                    wide. sizes = the frame width minus its 2 x 10px mat. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/headshot-640.webp"
+                  srcSet="/images/headshot-640.webp 640w, /images/headshot-1280.webp 1280w"
+                  sizes="(min-width: 1280px) 300px, (min-width: 1024px) 268px, (min-width: 640px) 236px, 204px"
                   alt="Portrait of Rupak Dey"
-                  width={1280}
-                  height={1707}
-                  priority
+                  width={640}
+                  height={853}
+                  fetchPriority="high"
+                  decoding="async"
                   className="aspect-[4/5] w-full rounded-[2px] object-cover object-[50%_18%] [filter:saturate(0.9)_contrast(1.03)]"
                 />
               </div>

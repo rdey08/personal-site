@@ -87,6 +87,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      // Next 16 no longer resets smooth scrolling during route changes; this
+      // documented opt-in keeps navigations jumping to the top instantly
+      // while in-page anchor links stay smooth.
+      data-scroll-behavior="smooth"
       className={`${inter.variable} ${newsreader.variable} h-full antialiased`}
       suppressHydrationWarning
     >
