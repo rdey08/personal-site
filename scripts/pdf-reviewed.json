@@ -1,0 +1,8 @@
+{
+  "public/cv/rupak-dey-cv.pdf": {
+    "sha256": "d8e6bc30034ccd105792a1445b9dfcc716fab8715e9d4c00155f9d963c052ce1",
+    "reviewed": "2026-12-03",
+    "allow": ["zip code"],
+    "note": "September 2026 CV. Header keeps the city line with its ZIP code by Rupak's decision (PLAN 2.5 exception, 2026-12-03). No phone number, no street address, no nmsu.edu email."
+  }
+}

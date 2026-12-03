@@ -1,6 +1,6 @@
 // Image pipeline (PLAN §2.1, §2.5).
 //
-// Drop original photos into assets-src/ (gitignored — originals may carry
+// Drop original photos into assets-src/ (gitignored: originals may carry
 // EXIF/GPS metadata and are never committed), then run `npm run images`.
 // Each original is resized to 640w and 1280w WebP in public/images/, named
 // <basename>-640.webp / <basename>-1280.webp. sharp strips metadata by
@@ -35,7 +35,7 @@ const SCREENSHOT_WIDTHS = [1280, 1920];
 const EXTS = new Set([".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"]);
 
 if (!fs.existsSync(SRC)) {
-  console.log(`No ${SRC}/ directory — nothing to do.`);
+  console.log(`No ${SRC}/ directory, nothing to do.`);
   process.exit(0);
 }
 fs.mkdirSync(OUT, { recursive: true });
@@ -97,4 +97,4 @@ if (fs.existsSync(SHOTS)) {
   }
 }
 
-console.log(made ? `done — ${made} file(s) written.` : "done — nothing new.");
+console.log(made ? `done: ${made} file(s) written.` : "done: nothing new.");

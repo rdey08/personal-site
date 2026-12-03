@@ -1,63 +1,136 @@
 // Fact-integrity, PII, and style gate (PLAN §2.4, §2.5).
 //
-// Scans content/ and src/ for:
+// Source mode (default; runs as `prebuild`) scans content/, src/, public/
+// and scripts/ for:
 //   1. Unverified-claim markers ("[" + "VERIFY"): every factual claim not
 //      taken verbatim from the resume carries one until Rupak signs off.
-//   2. PII that must never ship: phone numbers, the 88001 zip code, any
-//      @nmsu.edu email address.
+//   2. PII that must never ship: phone numbers, Las Cruces zip codes (880xx),
+//      any @nmsu.edu email address.
 //   3. Em dashes (U+2014): banned site-wide by rule (2026-07-16). Use a
 //      comma, colon, semicolon, or middot instead; en dash only for ranges.
+// and gates every PDF under public/ on a review record: its SHA-256 must be
+// listed in scripts/pdf-reviewed.json (added after a human PII review), so a
+// new or replaced PDF fails CI until someone has read it. Where pdftotext is
+// installed (local machines), the PDF's text is scanned too, minus the
+// exceptions its review record allows.
+//
+// Output mode (--out; runs as `postbuild`) scans the built site in out/
+// (HTML, text, XML, manifest) for the same things plus HTML-escaped em
+// dashes, since the ban covers anything that reaches the built output.
 //
 // Locally this warns and exits 0 so dev is never blocked. In CI (CI env var
 // set, as on Vercel, or --ci flag) any finding exits 1 and blocks the deploy.
 
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
+import { spawnSync } from "node:child_process";
 import matter from "gray-matter";
 
-const ROOTS = ["content", "src"];
-const EXTENSIONS = new Set([".md", ".mdx", ".ts", ".tsx", ".css", ".json"]);
+const outMode = process.argv.includes("--out");
+
+const ROOTS = outMode ? ["out"] : ["content", "src", "public", "scripts"];
+const EXTENSIONS = new Set(
+  outMode
+    ? [".html", ".txt", ".xml", ".webmanifest"]
+    : [".md", ".mdx", ".ts", ".tsx", ".css", ".json", ".txt", ".mjs", ".js"],
+);
 
 // "[" + "VERIFY" is split so this file never flags itself via src scans of
-// sibling tooling; the pattern matches the marker form "[VERIFY: ...]".
+// sibling tooling; it matches the marker form: that prefix, a colon, a note,
+// and a closing bracket.
 const MARKER = "[" + "VERIFY";
 
-// Written as an escape so this file can never violate the rule it enforces.
-const EM_DASH = "\u2014";
+// Written as escapes so this file can never violate the rule it enforces.
+// In output mode the HTML entity forms count too.
+const EM_DASHES = outMode
+  ? ["\u2014", "&" + "mdash;", "&#" + "8212;", "&#x" + "2014;"]
+  : ["\u2014"];
 
 const PII_CHECKS = [
   { name: "phone number", re: /\(?\b\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b/ },
-  { name: "zip code", re: /\b88001\b/ },
+  { name: "zip code", re: /\b880\d{2}\b/ },
   { name: "nmsu.edu email", re: /[\w.+-]+@nmsu\.edu/i },
 ];
 
 function* walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) yield* walk(full);
-    else if (EXTENSIONS.has(path.extname(entry.name))) yield full;
+    // Next's hashed JS/CSS bundles are third-party code, not site copy.
+    if (entry.isDirectory()) {
+      if (!(outMode && entry.name === "_next")) yield* walk(full);
+    } else if (EXTENSIONS.has(path.extname(entry.name))) yield full;
   }
 }
 
 const findings = [];
+function scanLines(name, lines, allow = []) {
+  lines.forEach((line, i) => {
+    const at = `${name}:${i + 1}`;
+    if (line.includes(MARKER)) {
+      findings.push({ at, kind: "unverified claim", line: line.trim() });
+    }
+    if (EM_DASHES.some((d) => line.includes(d))) {
+      findings.push({ at, kind: "em dash (banned)", line: line.trim() });
+    }
+    for (const check of PII_CHECKS) {
+      if (!allow.includes(check.name) && check.re.test(line)) {
+        findings.push({ at, kind: `PII: ${check.name}`, line: line.trim() });
+      }
+    }
+  });
+}
+
 for (const root of ROOTS) {
   if (!fs.existsSync(root)) continue;
   for (const file of walk(root)) {
-    const lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
-    lines.forEach((line, i) => {
-      const at = `${file.replaceAll("\\", "/")}:${i + 1}`;
-      if (line.includes(MARKER)) {
-        findings.push({ at, kind: "unverified claim", line: line.trim() });
-      }
-      if (line.includes(EM_DASH)) {
-        findings.push({ at, kind: "em dash (banned)", line: line.trim() });
-      }
-      for (const check of PII_CHECKS) {
-        if (check.re.test(line)) {
-          findings.push({ at, kind: `PII: ${check.name}`, line: line.trim() });
-        }
-      }
-    });
+    scanLines(
+      file.replaceAll("\\", "/"),
+      fs.readFileSync(file, "utf8").split(/\r?\n/),
+    );
+  }
+}
+
+// PDF review gate (source mode only).
+if (!outMode && fs.existsSync("public")) {
+  const reviewedPath = path.join("scripts", "pdf-reviewed.json");
+  const reviewed = fs.existsSync(reviewedPath)
+    ? JSON.parse(fs.readFileSync(reviewedPath, "utf8"))
+    : {};
+  const pdfs = [];
+  const findPdfs = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, e.name);
+      if (e.isDirectory()) findPdfs(full);
+      else if (e.name.toLowerCase().endsWith(".pdf")) pdfs.push(full);
+    }
+  };
+  findPdfs("public");
+  const hasPdftotext =
+    spawnSync("pdftotext", ["-v"], { encoding: "utf8" }).error === undefined;
+  for (const file of pdfs) {
+    const rel = file.replaceAll("\\", "/");
+    const sha = crypto
+      .createHash("sha256")
+      .update(fs.readFileSync(file))
+      .digest("hex");
+    const record = reviewed[rel];
+    if (!record || record.sha256 !== sha) {
+      findings.push({
+        at: rel,
+        kind: "unreviewed PDF",
+        line:
+          `sha256 ${sha} is not in scripts/pdf-reviewed.json. Read the PDF ` +
+          `for PII, then record its hash there.`,
+      });
+      continue;
+    }
+    if (hasPdftotext) {
+      const text = spawnSync("pdftotext", ["-enc", "UTF-8", file, "-"], {
+        encoding: "utf8",
+      }).stdout;
+      if (text) scanLines(`${rel} (text)`, text.split(/\r?\n/), record.allow);
+    }
   }
 }
 
@@ -70,7 +143,7 @@ const ci = Boolean(process.env.CI) || process.argv.includes("--ci");
 // Local-only by design. In CI the repo is a fresh clone, so every file's mtime
 // is the checkout time and the PDF would always look newer than any month we
 // claim. Running this on Vercel would fail every deploy for no reason.
-if (!ci) {
+if (!ci && !outMode) {
   try {
     const cv = fs.readFileSync(path.join("content", "cv.mdx"), "utf8");
     const claimed = cv.match(/^updated:\s*"?(\d{4})-(\d{2})"?\s*$/m);
@@ -97,7 +170,7 @@ if (!ci) {
 // date has passed while its status still says "accepted", and (b) a news
 // story still in future tense ("coming to", "will be presented") that quotes
 // the title of a publication whose date has passed.
-{
+if (!outMode) {
   const today = new Date().toISOString().slice(0, 10);
   const squash = (t) =>
     String(t ?? "")
@@ -140,7 +213,11 @@ if (!ci) {
 }
 
 if (findings.length === 0) {
-  console.log("check:facts clean: no unverified claims, no PII, no em dashes.");
+  console.log(
+    `check:facts clean${outMode ? " (built output)" : ""}: no unverified ` +
+      "claims, no PII, no em dashes" +
+      (outMode ? "." : ", every PDF reviewed."),
+  );
   process.exit(0);
 }
 
