@@ -383,7 +383,9 @@ export function SiteAnimations() {
           gsap.set(eyebrow, { autoAlpha: 0, y: 16 });
           gsap.set([name, tagline], { autoAlpha: 0 });
           gsap.set(underline, { scaleX: 0, transformOrigin: "left center" });
-          gsap.set(pill, { autoAlpha: 0, y: 12, scale: 0.92 });
+          // The availability pill is optional (site.mdx `availability`);
+          // tweening an empty selection logs "GSAP target not found".
+          if (pill.length) gsap.set(pill, { autoAlpha: 0, y: 12, scale: 0.92 });
           gsap.set(linkItems, { autoAlpha: 0, y: 14 });
           // rotation/y ride on top of the print's CSS rotate. Its hover
           // straighten transition (transition-transform) would smooth every
@@ -479,8 +481,9 @@ export function SiteAnimations() {
                 tagSplit.lines,
                 { yPercent: 0, duration: 0.9, stagger: 0.09 },
                 0.6,
-              )
-              .to(
+              );
+            if (pill.length) {
+              tl.to(
                 pill,
                 {
                   autoAlpha: 1,
@@ -490,17 +493,17 @@ export function SiteAnimations() {
                   ease: "back.out(1.8)",
                 },
                 0.95,
-              )
-              .to(
-                linkItems,
-                { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.07 },
-                1.05,
-              )
-              .to(
-                caption,
-                { autoAlpha: 1, duration: 0.8, ease: "power2.out" },
-                1.2,
               );
+            }
+            tl.to(
+              linkItems,
+              { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.07 },
+              1.05,
+            ).to(
+              caption,
+              { autoAlpha: 1, duration: 0.8, ease: "power2.out" },
+              1.2,
+            );
 
             ScrollTrigger.refresh();
           };
