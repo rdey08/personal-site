@@ -717,6 +717,25 @@ html.gsap-active .sd-drift {
     transform: none !important;
   }
 
+  /* GSAP holds below-fold blocks hidden with inline styles until they
+   * scroll into view (and dims the lead's words until scrubbed), so a page
+   * printed before it was scrolled would drop them. Print everything at rest.
+   * !important beats the inline styles. */
+  .stagger > *,
+  .sd-rise,
+  .sd-cards > *,
+  .sd-num,
+  .rule-draw,
+  [data-animate="rows"] > *,
+  [data-gsap],
+  [data-gsap] *,
+  .place-print,
+  .draw-underline {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+
   /* Links read as text; external targets are printed after the label. */
   a {
     color: #000000;

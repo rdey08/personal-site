@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/site";
+import { absoluteUrl, pageMetadata } from "@/lib/site";
 import { getCv, getPages, getSite } from "@/lib/content";
 import { formatMonthLong } from "@/lib/format";
 import { Mdx } from "@/lib/mdx";
@@ -80,7 +80,12 @@ export default function CvPage() {
                 the whole CV is visible at once rather than clipped inside a
                 scrolling frame. toolbar=0 drops the viewer's grey chrome,
                 which the two actions above already replace. */}
-            <div className="rounded-[6px] border border-line-strong bg-paper-raised p-2.5 shadow-[var(--shadow-print)]">
+            {/* Browsers print an iframe blank or as its first page only, so
+                print gets the PDF's address instead of the frame. */}
+            <p className="hidden text-ink print:block">
+              CV (PDF): {absoluteUrl(site.cvPdf).replace(/^https?:\/\//, "")}
+            </p>
+            <div className="rounded-[6px] border border-line-strong bg-paper-raised p-2.5 shadow-[var(--shadow-print)] print:hidden">
               <iframe
                 src={`${site.cvPdf}#toolbar=0&navpanes=0&view=Fit`}
                 title="Rupak Dey's CV (PDF)"
