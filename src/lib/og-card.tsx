@@ -1,10 +1,15 @@
+import fs from "node:fs";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 
 // Shared OG-card system: warm paper, hairline print-mat frame, Newsreader
 // display type, the site's brand at link-preview size. Two layouts:
 //   brandCard()             site-wide default (name + tagline)
 //   articleCard({ ... })    per-write-up (eyebrow + title)
-// Fonts are fetched at build time and subset to the glyphs actually used.
+// Fonts are vendored in assets/fonts/ (both SIL OFL 1.1) so a build never
+// depends on Google Fonts being reachable: Newsreader for the display type,
+// and Geist Regular, next/og's own bundled fallback, registered as the
+// cards' sans-serif so the tagline and footer keep the face they always had.
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
@@ -17,16 +22,8 @@ const LINE = "#e2ddd3";
 const LINE_STRONG = "#cfc9bd";
 const ACCENT = "#b4552d";
 
-async function loadGoogleFont(family: string, text: string) {
-  const url = `https://fonts.googleapis.com/css2?family=${family}&text=${encodeURIComponent(text)}`;
-  const css = await (await fetch(url)).text();
-  const resource = css.match(
-    /src: url\((.+?)\) format\('(opentype|truetype)'\)/,
-  );
-  if (!resource) throw new Error(`OG font fetch failed for ${family}`);
-  const res = await fetch(resource[1]);
-  if (!res.ok) throw new Error(`OG font download failed for ${family}`);
-  return res.arrayBuffer();
+function loadFont(file: string): Buffer {
+  return fs.readFileSync(path.join(process.cwd(), "assets", "fonts", file));
 }
 
 // Takes explicit top/bottom nodes (not a fragment), satori flattens
@@ -82,12 +79,14 @@ function footer(left: string) {
   );
 }
 
-async function toResponse(node: React.ReactElement, serifText: string) {
-  const newsreader = await loadGoogleFont("Newsreader:wght@500", serifText);
+async function toResponse(node: React.ReactElement) {
+  const newsreader = loadFont("Newsreader-500.ttf");
+  const sans = loadFont("Geist-Regular.ttf");
   return new ImageResponse(node, {
     ...OG_SIZE,
     fonts: [
       { name: "Newsreader", data: newsreader, style: "normal", weight: 500 },
+      { name: "sans-serif", data: sans, style: "normal", weight: 400 },
     ],
   });
 }
@@ -131,7 +130,6 @@ export function brandCard() {
       </div>,
       footer("NMSU KDD Lab · NASA Planetary Data System"),
     ),
-    NAME,
   );
 }
 
@@ -189,6 +187,5 @@ export function articleCard({
       </div>,
       footer("Rupak Dey"),
     ),
-    `${title}Rupak Dey`,
   );
 }

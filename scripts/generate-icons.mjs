@@ -10,7 +10,7 @@
 // PNGs are full-bleed squares: Apple and maskable contexts apply their own
 // rounding; the in-tab favicon stays icon.svg.
 //
-// Run: npm run icons  (needs network once, for the Newsreader font)
+// Run: npm run icons  (offline: the font is vendored in assets/fonts/)
 
 import fs from "node:fs";
 import path from "node:path";
@@ -19,16 +19,11 @@ import { ImageResponse } from "next/og.js";
 const ACCENT = "#b4552d";
 const PAPER = "#fbfaf7";
 
-async function loadGoogleFont(family, text) {
-  const url = `https://fonts.googleapis.com/css2?family=${family}&text=${encodeURIComponent(text)}`;
-  const css = await (await fetch(url)).text();
-  const resource = css.match(
-    /src: url\((.+?)\) format\('(opentype|truetype)'\)/,
+// Newsreader (SIL OFL 1.1, assets/fonts/OFL-Newsreader.txt), static 600.
+function loadNewsreader(weight) {
+  return fs.readFileSync(
+    path.join(process.cwd(), "assets", "fonts", `Newsreader-${weight}.ttf`),
   );
-  if (!resource) throw new Error(`font fetch failed for ${family}`);
-  const res = await fetch(resource[1]);
-  if (!res.ok) throw new Error(`font download failed for ${family}`);
-  return res.arrayBuffer();
 }
 
 function monogram(size) {
@@ -92,7 +87,7 @@ function pngToIco(png, size) {
   return Buffer.concat([header, png]);
 }
 
-const font = await loadGoogleFont("Newsreader:wght@600", "R");
+const font = loadNewsreader(600);
 await render(font, 192, "public/icons/icon-192.png");
 await render(font, 512, "public/icons/icon-512.png");
 await render(font, 180, "src/app/apple-icon.png");
