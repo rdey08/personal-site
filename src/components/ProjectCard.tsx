@@ -33,7 +33,7 @@ export function ProjectCard({
 
   return (
     <div
-      className={`relative flex flex-col rounded-md border border-line bg-paper-raised p-6 transition-all duration-[--duration-base] ease-[--ease-out-expo] sm:p-7 ${
+      className={`relative flex flex-col rounded-md border border-line bg-paper-raised p-6 transition-all duration-(--duration-base) ease-(--ease-out-expo) sm:p-7 ${
         spotlight ? "card-spotlight" : ""
       } ${
         href
@@ -58,7 +58,7 @@ export function ProjectCard({
               {href ? (
                 <Link
                   href={href}
-                  className="transition-colors duration-[--duration-fast] after:absolute after:inset-0 after:content-[''] hover:text-accent"
+                  className="transition-colors duration-(--duration-fast) after:absolute after:inset-0 after:content-[''] hover:text-accent"
                 >
                   {project.title}
                 </Link>
@@ -136,7 +136,7 @@ export function ProjectCard({
               href={project.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-accent transition-colors duration-[--duration-fast] hover:text-accent-strong"
+              className="text-accent transition-colors duration-(--duration-fast) hover:text-accent-strong"
             >
               GitHub
             </a>
@@ -146,7 +146,7 @@ export function ProjectCard({
               href={project.links.demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-accent transition-colors duration-[--duration-fast] hover:text-accent-strong"
+              className="text-accent transition-colors duration-(--duration-fast) hover:text-accent-strong"
             >
               Demo
             </a>
@@ -160,7 +160,7 @@ export function ProjectCard({
       {href && (
         <p className="mt-5 inline-flex items-center gap-1.5 self-start text-sm font-medium text-accent">
           Read the write-up
-          <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-[--duration-fast] group-hover:translate-x-0.5" />
+          <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-(--duration-fast) group-hover:translate-x-0.5" />
         </p>
       )}
     </div>

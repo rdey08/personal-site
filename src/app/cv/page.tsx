@@ -58,7 +58,7 @@ export default function CvPage() {
                     href={site.cvPdf}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="link-external text-ink-muted transition-colors duration-[--duration-fast] hover:text-accent"
+                    className="link-external text-ink-muted transition-colors duration-(--duration-fast) hover:text-accent"
                   >
                     Open in new tab
                     <span
@@ -71,7 +71,7 @@ export default function CvPage() {
                   <a
                     href={site.cvPdf}
                     download
-                    className="inline-flex items-center gap-2 rounded-sm bg-accent px-4 py-2 font-medium text-paper transition-colors duration-[--duration-fast] hover:bg-accent-strong"
+                    className="inline-flex items-center gap-2 rounded-sm bg-accent px-4 py-2 font-medium text-paper transition-colors duration-(--duration-fast) hover:bg-accent-strong"
                   >
                     Download PDF ↓
                   </a>

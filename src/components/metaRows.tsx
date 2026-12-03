@@ -20,7 +20,7 @@ export function externalRow(label: string, url?: string) {
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="link-external text-ink transition-colors duration-[--duration-fast] hover:text-accent"
+          className="link-external text-ink transition-colors duration-(--duration-fast) hover:text-accent"
         >
           {url
             .replace(/^https?:\/\//, "")

@@ -30,7 +30,7 @@ export function LeadershipList({ items }: { items: { meta: Project }[] }) {
                 {href ? (
                   <Link
                     href={href}
-                    className="transition-colors duration-[--duration-fast] after:absolute after:inset-0 after:content-[''] hover:text-accent"
+                    className="transition-colors duration-(--duration-fast) after:absolute after:inset-0 after:content-[''] hover:text-accent"
                   >
                     {meta.role && (
                       <span className="font-semibold">{meta.role}</span>
@@ -71,7 +71,7 @@ export function LeadershipList({ items }: { items: { meta: Project }[] }) {
             {href && (
               <p className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
                 Read the write-up
-                <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-[--duration-fast] group-hover:translate-x-0.5" />
+                <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-(--duration-fast) group-hover:translate-x-0.5" />
               </p>
             )}
           </li>

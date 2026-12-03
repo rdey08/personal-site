@@ -29,7 +29,7 @@ import {
 } from "@/components/icons";
 
 const heroLink =
-  "inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted transition-colors duration-[--duration-fast] hover:text-accent";
+  "inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted transition-colors duration-(--duration-fast) hover:text-accent";
 
 export default function Home() {
   const site = getSite();
@@ -226,7 +226,7 @@ export default function Home() {
               action={
                 <Link
                   href="/research#publications"
-                  className="text-sm font-medium text-accent transition-colors duration-[--duration-fast] hover:text-accent-strong"
+                  className="text-sm font-medium text-accent transition-colors duration-(--duration-fast) hover:text-accent-strong"
                 >
                   All publications →
                 </Link>
@@ -249,7 +249,7 @@ export default function Home() {
               action={
                 <Link
                   href="/projects"
-                  className="text-sm font-medium text-accent transition-colors duration-[--duration-fast] hover:text-accent-strong"
+                  className="text-sm font-medium text-accent transition-colors duration-(--duration-fast) hover:text-accent-strong"
                 >
                   All projects →
                 </Link>
@@ -287,7 +287,7 @@ export default function Home() {
                 action={
                   <Link
                     href="/news"
-                    className="text-sm font-medium text-accent transition-colors duration-[--duration-fast] hover:text-accent-strong"
+                    className="text-sm font-medium text-accent transition-colors duration-(--duration-fast) hover:text-accent-strong"
                   >
                     All news →
                   </Link>

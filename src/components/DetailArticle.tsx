@@ -36,7 +36,7 @@ export function DetailArticle({
     <Section as="article" className="stagger pt-12 pb-8 sm:pt-16">
       <Link
         href={backHref}
-        className="text-sm font-medium text-ink-muted transition-colors duration-[--duration-fast] hover:text-accent"
+        className="text-sm font-medium text-ink-muted transition-colors duration-(--duration-fast) hover:text-accent"
       >
         ← {backLabel}
         <LinkPending />
@@ -82,7 +82,7 @@ export function DetailArticle({
       <footer className="mt-14 flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-end sm:justify-between">
         <Link
           href={backHref}
-          className="text-sm font-medium text-ink-muted transition-colors duration-[--duration-fast] hover:text-accent"
+          className="text-sm font-medium text-ink-muted transition-colors duration-(--duration-fast) hover:text-accent"
         >
           ← Back to {backLabel}
           <LinkPending />
@@ -92,7 +92,7 @@ export function DetailArticle({
             <p className="text-xs font-semibold tracking-[0.14em] text-ink-faint uppercase">
               Up next · {next.eyebrow}
             </p>
-            <p className="mt-1 font-serif text-lg font-medium tracking-tight text-ink-strong transition-colors duration-[--duration-fast] group-hover:text-accent">
+            <p className="mt-1 font-serif text-lg font-medium tracking-tight text-ink-strong transition-colors duration-(--duration-fast) group-hover:text-accent">
               {next.title} →
               <LinkPending />
             </p>

@@ -74,7 +74,7 @@ export function MobileNav() {
         aria-expanded={open}
         aria-controls="mobile-nav-panel"
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-sm text-ink-muted transition-colors duration-[--duration-fast] hover:bg-paper-sunken hover:text-ink-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-sm text-ink-muted transition-colors duration-(--duration-fast) hover:bg-paper-sunken hover:text-ink-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <svg
           aria-hidden="true"
@@ -133,7 +133,7 @@ export function MobileNav() {
                     href={link.href}
                     aria-current={active ? "page" : undefined}
                     onClick={() => setOpen(false)}
-                    className={`border-b border-line py-3 transition-colors duration-[--duration-fast] last:border-0 hover:text-accent ${
+                    className={`border-b border-line py-3 transition-colors duration-(--duration-fast) last:border-0 hover:text-accent ${
                       active ? "font-medium text-accent" : "text-ink"
                     }`}
                   >

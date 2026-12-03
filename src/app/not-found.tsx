@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Section } from "@/components/Section";
 
 const suggestion =
-  "text-sm font-medium text-accent transition-colors duration-[--duration-fast] hover:text-accent-strong";
+  "text-sm font-medium text-accent transition-colors duration-(--duration-fast) hover:text-accent-strong";
 
 export default function NotFound() {
   return (

@@ -9,7 +9,7 @@ function dateLabel(iso: string): string {
 }
 
 const linkClass =
-  "underline decoration-line decoration-1 underline-offset-[3px] transition-colors duration-[--duration-fast] hover:decoration-accent hover:text-ink-strong";
+  "underline decoration-line decoration-1 underline-offset-[3px] transition-colors duration-(--duration-fast) hover:decoration-accent hover:text-ink-strong";
 
 // Each row links to the item's own page at /news/[slug]; related work is
 // linked from there, so readers get the story before the destination.

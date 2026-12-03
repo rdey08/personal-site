@@ -49,7 +49,7 @@ function Heading({
       <a
         href={`#${id}`}
         aria-label="Link to this section"
-        className="ml-2 align-middle font-sans text-[0.8em] text-ink-faint no-underline opacity-0 transition-opacity duration-[--duration-fast] group-hover:opacity-100 hover:text-accent focus-visible:opacity-100"
+        className="ml-2 align-middle font-sans text-[0.8em] text-ink-faint no-underline opacity-0 transition-opacity duration-(--duration-fast) group-hover:opacity-100 hover:text-accent focus-visible:opacity-100"
       >
         #
       </a>
@@ -64,7 +64,7 @@ function Anchor({
 }: AnchorHTMLAttributes<HTMLAnchorElement>) {
   const internal = href.startsWith("/") || href.startsWith("#");
   const className =
-    "text-accent underline decoration-1 underline-offset-2 transition-colors duration-[--duration-fast] hover:text-accent-strong";
+    "text-accent underline decoration-1 underline-offset-2 transition-colors duration-(--duration-fast) hover:text-accent-strong";
   if (internal) {
     return (
       <Link href={href} className={className}>

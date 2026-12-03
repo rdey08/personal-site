@@ -15,7 +15,7 @@ import { LocalTime } from "./LocalTime";
 const REPO_URL = "https://github.com/rdey08/personal-site";
 
 const footerLink =
-  "text-ink-muted transition-colors duration-[--duration-fast] hover:text-accent";
+  "text-ink-muted transition-colors duration-(--duration-fast) hover:text-accent";
 
 // Hidden until the link is hovered or keyboard-focused, then it flies into
 // place from below-left. Motion lives in globals.css (.link-arrow), keyed off

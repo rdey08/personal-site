@@ -29,7 +29,7 @@ export function FlagshipCard({
     // transform; the hover lift lives on the inner surface so the two never
     // fight over the same property (see the place-print fill-mode incident).
     <Link href={href} className="group block">
-      <div className="grid gap-5 rounded-md border border-line bg-paper-raised p-6 transition-all duration-[--duration-base] ease-[--ease-out-expo] group-hover:-translate-y-0.5 group-hover:border-[color-mix(in_srgb,var(--accent)_40%,var(--line))] group-hover:bg-paper-raised-hover group-hover:shadow-[var(--shadow-card-hover)] sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-10 sm:p-8">
+      <div className="grid gap-5 rounded-md border border-line bg-paper-raised p-6 transition-all duration-(--duration-base) ease-(--ease-out-expo) group-hover:-translate-y-0.5 group-hover:border-[color-mix(in_srgb,var(--accent)_40%,var(--line))] group-hover:bg-paper-raised-hover group-hover:shadow-[var(--shadow-card-hover)] sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-10 sm:p-8">
         <div className="flex flex-col">
           <p className="mb-3 text-xs font-semibold tracking-[0.14em] text-accent uppercase">
             {eyebrow}
@@ -40,7 +40,7 @@ export function FlagshipCard({
           <p className="mt-3 text-sm text-ink-faint">{metaLine}</p>
           <p className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent sm:mt-auto sm:pt-6">
             Read the write-up
-            <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-[--duration-fast] group-hover:translate-x-0.5" />
+            <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-(--duration-fast) group-hover:translate-x-0.5" />
           </p>
         </div>
         <div>

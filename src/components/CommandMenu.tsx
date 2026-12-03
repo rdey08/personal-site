@@ -170,7 +170,7 @@ export function CommandMenu({ commands }: { commands: Command[] }) {
                       aria-selected={i === active}
                       onMouseEnter={() => setActive(i)}
                       onClick={() => run(cmd)}
-                      className={`flex w-full items-center justify-between rounded-sm px-3 py-2 text-left text-sm transition-colors duration-[--duration-fast] ${
+                      className={`flex w-full items-center justify-between rounded-sm px-3 py-2 text-left text-sm transition-colors duration-(--duration-fast) ${
                         i === active
                           ? "bg-accent-soft text-ink-strong"
                           : "text-ink"

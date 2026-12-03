@@ -62,11 +62,11 @@ export default async function NewsItemPage({
           but pulls left on hover, the mirror of the forward slide above. */}
       <Link
         href="/news"
-        className="group text-sm font-medium text-ink-muted transition-colors duration-[--duration-fast] hover:text-accent"
+        className="group text-sm font-medium text-ink-muted transition-colors duration-(--duration-fast) hover:text-accent"
       >
         <span
           aria-hidden="true"
-          className="inline-block transition-transform duration-[--duration-base] ease-[--ease-out-expo] group-hover:-translate-x-1"
+          className="inline-block transition-transform duration-(--duration-base) ease-(--ease-out-expo) group-hover:-translate-x-1"
         >
           ←
         </span>{" "}
@@ -111,7 +111,7 @@ export default async function NewsItemPage({
                   href={c.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-external text-sm font-medium text-ink transition-colors duration-[--duration-fast] hover:text-accent"
+                  className="link-external text-sm font-medium text-ink transition-colors duration-(--duration-fast) hover:text-accent"
                 >
                   {c.outlet}
                   <span
@@ -139,17 +139,17 @@ export default async function NewsItemPage({
           {relatedInternal ? (
             <Link
               href={related}
-              className="group mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-colors duration-[--duration-fast] hover:text-accent-strong"
+              className="group mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-colors duration-(--duration-fast) hover:text-accent-strong"
             >
               {relatedLabel}
-              <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-[--duration-base] ease-[--ease-out-expo] group-hover:translate-x-1" />
+              <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-(--duration-base) ease-(--ease-out-expo) group-hover:translate-x-1" />
             </Link>
           ) : (
             <a
               href={related}
               target="_blank"
               rel="noopener noreferrer"
-              className="link-external mt-2 inline-flex items-baseline text-sm font-medium text-accent transition-colors duration-[--duration-fast] hover:text-accent-strong"
+              className="link-external mt-2 inline-flex items-baseline text-sm font-medium text-accent transition-colors duration-(--duration-fast) hover:text-accent-strong"
             >
               {relatedLabel}
               <span aria-hidden="true" className="link-arrow ml-1">
@@ -163,11 +163,11 @@ export default async function NewsItemPage({
       <footer className="mt-14 border-t border-line pt-8">
         <Link
           href="/news"
-          className="group text-sm font-medium text-ink-muted transition-colors duration-[--duration-fast] hover:text-accent"
+          className="group text-sm font-medium text-ink-muted transition-colors duration-(--duration-fast) hover:text-accent"
         >
           <span
             aria-hidden="true"
-            className="inline-block transition-transform duration-[--duration-base] ease-[--ease-out-expo] group-hover:-translate-x-1"
+            className="inline-block transition-transform duration-(--duration-base) ease-(--ease-out-expo) group-hover:-translate-x-1"
           >
             ←
           </span>{" "}

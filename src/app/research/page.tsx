@@ -73,7 +73,7 @@ export default function ResearchPage() {
                   href={site.links.orcid}
                   target="_blank"
                   rel="me noopener noreferrer"
-                  className="link-external mt-8 inline-flex items-center gap-2 text-sm text-ink-muted transition-colors duration-[--duration-fast] hover:text-accent"
+                  className="link-external mt-8 inline-flex items-center gap-2 text-sm text-ink-muted transition-colors duration-(--duration-fast) hover:text-accent"
                 >
                   <OrcidIcon className="h-4 w-4 shrink-0" />
                   <span className="tabular-nums">

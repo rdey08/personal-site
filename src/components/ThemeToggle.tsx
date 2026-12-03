@@ -74,7 +74,7 @@ export function ThemeToggle() {
       onClick={() => setThemeMode(next)}
       aria-label={`Theme: ${LABEL[mode]}. Switch to ${LABEL[next]}.`}
       title={`Theme: ${LABEL[mode]}`}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-sm text-ink-muted transition-colors duration-[--duration-fast] hover:bg-paper-sunken hover:text-ink-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-sm text-ink-muted transition-colors duration-(--duration-fast) hover:bg-paper-sunken hover:text-ink-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       {mode === "auto" ? (
         // Auto: a half-filled circle (the common "adaptive/contrast" glyph).
