@@ -56,3 +56,13 @@ AGENTS.md
 # repo root (the docx carries author/revision metadata)
 /*.pdf
 /*.docx
+# ...or a stray photo/clip (camera files carry EXIF, often GPS). Site images
+# go through assets-src/ and `npm run images` into public/images/.
+/*.png
+/*.jpg
+/*.jpeg
+/*.heic
+/*.webp
+/*.gif
+/*.mov
+/*.mp4
