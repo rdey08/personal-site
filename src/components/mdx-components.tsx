@@ -123,8 +123,11 @@ export const mdxComponents: MDXComponents = {
       {...props}
     />
   ),
+  // tabIndex: a code block that scrolls sideways must be reachable by
+  // keyboard, or its overflow cannot be read without a mouse (WCAG 2.1.1).
   pre: (props) => (
     <pre
+      tabIndex={0}
       className="my-6 overflow-x-auto rounded-sm bg-paper-sunken p-4 text-sm"
       {...props}
     />
