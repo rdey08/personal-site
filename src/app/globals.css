@@ -324,6 +324,13 @@ h4 {
     var(--paper-sunken) 60%,
     var(--paper)
   );
+  /* The band is darker than page paper, which pulls the two quietest text
+   * tokens just under WCAG AA in light mode (faint 4.50:1, accent 4.49:1 on
+   * #f6f5ef). Step each up one notch inside the band: muted 5.20:1,
+   * accent-strong 5.97:1. Dark mode gets slightly brighter text, still on
+   * palette. */
+  --ink-faint: var(--ink-muted);
+  --accent: var(--accent-strong);
 }
 @media (prefers-reduced-motion: reduce) {
   /* Pinning is motion the reader did not ask for: the label tracks the

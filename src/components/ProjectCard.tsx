@@ -67,7 +67,7 @@ export function ProjectCard({
               )}
             </h3>
             {project.award && (
-              <span className="rounded-sm bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">
+              <span className="rounded-sm bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent-strong">
                 {project.award}
               </span>
             )}
