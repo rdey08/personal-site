@@ -64,7 +64,11 @@ export const publicationSchema = z.object({
   year: z.number().int(),
   type: z.enum(["poster", "paper", "abstract", "talk"]),
   status: z.enum(["accepted", "presented", "published", "in-review"]),
+  // Link to the abstract (meeting program or ADS); the title links to it.
   href: z.url().optional(),
+  // The meeting's abstract or session number (e.g. "309.06", "P11C-3618"),
+  // rendered after the venue as "Abstract <id>."
+  abstractId: z.string().min(1).optional(),
 });
 export type Publication = z.infer<typeof publicationSchema>;
 

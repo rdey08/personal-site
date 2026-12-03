@@ -60,6 +60,7 @@ export function PublicationList({
               <span className="italic">{meta.title}</span>
             )}
             . {meta.venue}, {meta.year}.
+            {meta.abstractId ? ` Abstract ${meta.abstractId}.` : null}
           </p>
           <p className="mt-1 indent-0 text-sm text-ink-muted capitalize">
             {meta.type} · {meta.status}

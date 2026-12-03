@@ -43,7 +43,10 @@ export function GET() {
           "",
           ...publications.map(
             ({ meta }) =>
-              `- ${meta.authors.join("; ")}. ${meta.title}. ${meta.venue}, ${meta.year}. (${meta.type}, ${meta.status})`,
+              `- ${meta.authors.join("; ")}. ${meta.title}. ${meta.venue}, ${meta.year}.` +
+              (meta.abstractId ? ` Abstract ${meta.abstractId}.` : "") +
+              ` (${meta.type}, ${meta.status})` +
+              (meta.href ? ` ${meta.href}` : ""),
           ),
         ]
       : []),
