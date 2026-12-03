@@ -6,7 +6,6 @@ import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
 import { FlagshipCard } from "@/components/FlagshipCard";
 import { SectionHeading } from "@/components/SectionHeading";
-import { Reveal } from "@/components/Reveal";
 import { PublicationList } from "@/components/PublicationList";
 import { OrcidIcon } from "@/components/icons";
 
@@ -58,7 +57,7 @@ export default function ResearchPage() {
       </Section>
 
       {publications.length > 0 && (
-        <Reveal>
+        <>
           {/* id so /research#publications is a stable deep link: the homepage
               block and any external reference point here. */}
           <Section id="publications" className="scroll-mt-24 py-12">
@@ -86,7 +85,7 @@ export default function ResearchPage() {
               )}
             </div>
           </Section>
-        </Reveal>
+        </>
       )}
     </>
   );

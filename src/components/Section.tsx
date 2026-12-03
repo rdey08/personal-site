@@ -1,5 +1,6 @@
 // Server component. Consistent horizontal frame + vertical rhythm for page
-// sections. The scroll-reveal wrapper (Reveal) is added in Phase 4.
+// sections. Scroll motion is owned by SiteAnimations (GSAP) and the .sd-*
+// classes in globals.css, not by a wrapper component.
 
 import type { ReactNode } from "react";
 

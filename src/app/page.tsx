@@ -11,7 +11,6 @@ import { Mdx } from "@/lib/mdx";
 import { formatPeriod } from "@/lib/format";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
-import { Reveal } from "@/components/Reveal";
 import { FlagshipCard } from "@/components/FlagshipCard";
 import { ProjectCard } from "@/components/ProjectCard";
 import { NewsList } from "@/components/NewsList";
@@ -170,48 +169,44 @@ export default function Home() {
 
       {/* Research interest: the 30-second scan target, set as a serif lead.
           Scroll signature: rises as it enters. Major beat: extra air. */}
-      <Reveal>
-        <Section className="py-14 sm:py-20">
-          <div
-            data-gsap="lead"
-            className="sd-rise max-w-[var(--measure-lead)] font-serif text-[1.35rem] leading-[1.6] text-ink-strong [&_p]:mb-5 [&_p]:text-pretty last:[&_p]:mb-0"
-          >
-            <Mdx source={site.body} />
-          </div>
-        </Section>
-      </Reveal>
+      <Section className="py-14 sm:py-20">
+        <div
+          data-gsap="lead"
+          className="sd-rise max-w-[var(--measure-lead)] font-serif text-[1.35rem] leading-[1.6] text-ink-strong [&_p]:mb-5 [&_p]:text-pretty last:[&_p]:mb-0"
+        >
+          <Mdx source={site.body} />
+        </div>
+      </Section>
 
       {/* Two flagships as full-width split cards; the loudest unit on the
           page. Scroll signature: rule draws, cards slide in alternating. */}
-      <Reveal>
-        <Section className="py-14 sm:py-16">
-          <SectionHeading index="01" title="Selected work" />
-          <div className="sd-cards grid gap-5">
-            {research && (
-              <FlagshipCard
-                href={`/research/${research.meta.slug}`}
-                eyebrow="Research"
-                title={research.meta.title}
-                metaLine={`${research.meta.org} · ${formatPeriod(research.meta.period)}`}
-                summary={research.meta.summary}
-                chips={research.meta.methods}
-                chipsLabel="Methods"
-              />
-            )}
-            {elsa && (
-              <FlagshipCard
-                href={`/projects/${elsa.meta.slug}`}
-                eyebrow="Engineering"
-                title={elsa.meta.title}
-                metaLine={`${elsa.meta.role ?? "Software"} · ${formatPeriod(elsa.meta.period)}`}
-                summary={elsa.meta.summary}
-                chips={elsa.meta.stack}
-                chipsLabel="Stack"
-              />
-            )}
-          </div>
-        </Section>
-      </Reveal>
+      <Section className="py-14 sm:py-16">
+        <SectionHeading index="01" title="Selected work" />
+        <div className="sd-cards grid gap-5">
+          {research && (
+            <FlagshipCard
+              href={`/research/${research.meta.slug}`}
+              eyebrow="Research"
+              title={research.meta.title}
+              metaLine={`${research.meta.org} · ${formatPeriod(research.meta.period)}`}
+              summary={research.meta.summary}
+              chips={research.meta.methods}
+              chipsLabel="Methods"
+            />
+          )}
+          {elsa && (
+            <FlagshipCard
+              href={`/projects/${elsa.meta.slug}`}
+              eyebrow="Engineering"
+              title={elsa.meta.title}
+              metaLine={`${elsa.meta.role ?? "Software"} · ${formatPeriod(elsa.meta.period)}`}
+              summary={elsa.meta.summary}
+              chips={elsa.meta.stack}
+              chipsLabel="Stack"
+            />
+          )}
+        </div>
+      </Section>
 
       {/* Publications, directly under Selected work. Two conference posters
           are among the strongest signals this site carries for faculty and
@@ -220,55 +215,51 @@ export default function Home() {
           count the whole list fits, so the homepage carries the real citations
           rather than a teaser. */}
       {publications.length > 0 && (
-        <Reveal>
-          <Section className="py-12">
-            {/* "All publications", matching Projects and News rather than the
+        <Section className="py-12">
+          {/* "All publications", matching Projects and News rather than the
                 earlier "Research & publications", which repeated the heading's
                 own word. The label leads the count, exactly as News does (it
                 caps at 5 against 3 items today), so the section reads the same
                 whether or not anything is currently hidden. */}
-            <SectionHeading
-              index="02"
-              title="Publications & Presentations"
-              action={
-                <Link
-                  href="/research#publications"
-                  className="text-sm font-medium text-accent transition-colors duration-(--duration-fast) hover:text-accent-strong"
-                >
-                  All publications →
-                </Link>
-              }
-            />
-            <div className="sd-rise">
-              <PublicationList publications={publications} limit={4} />
-            </div>
-          </Section>
-        </Reveal>
+          <SectionHeading
+            index="02"
+            title="Publications & Presentations"
+            action={
+              <Link
+                href="/research#publications"
+                className="text-sm font-medium text-accent transition-colors duration-(--duration-fast) hover:text-accent-strong"
+              >
+                All publications →
+              </Link>
+            }
+          />
+          <div className="sd-rise">
+            <PublicationList publications={publications} limit={4} />
+          </div>
+        </Section>
       )}
 
       {/* Featured projects strip, same grammar as Selected work. */}
       {featuredProjects.length > 0 && (
-        <Reveal>
-          <Section className="py-12">
-            <SectionHeading
-              index="03"
-              title="Projects"
-              action={
-                <Link
-                  href="/projects"
-                  className="text-sm font-medium text-accent transition-colors duration-(--duration-fast) hover:text-accent-strong"
-                >
-                  All projects →
-                </Link>
-              }
-            />
-            <div className="sd-cards card-grid grid gap-5 sm:grid-cols-2">
-              {featuredProjects.map((p) => (
-                <ProjectCard key={p.meta.slug} project={p.meta} />
-              ))}
-            </div>
-          </Section>
-        </Reveal>
+        <Section className="py-12">
+          <SectionHeading
+            index="03"
+            title="Projects"
+            action={
+              <Link
+                href="/projects"
+                className="text-sm font-medium text-accent transition-colors duration-(--duration-fast) hover:text-accent-strong"
+              >
+                All projects →
+              </Link>
+            }
+          />
+          <div className="sd-cards card-grid grid gap-5 sm:grid-cols-2">
+            {featuredProjects.map((p) => (
+              <ProjectCard key={p.meta.slug} project={p.meta} />
+            ))}
+          </div>
+        </Section>
       )}
 
       {/* News: 5 most recent; the rest live at /news. Scroll signature:
@@ -278,7 +269,7 @@ export default function Home() {
           The optional hero availability pill (site.mdx `availability`) is
           the only place a "seeking" signal belongs; it is unset for now. */}
       {news.length > 0 && (
-        <Reveal>
+        <>
           {/* -mb-28 cancels the footer's global mt-28 so the recessed band
               runs flush into the footer hairline; the footer's border-t is
               the band's bottom edge (no empty paper strip between them). */}
@@ -305,7 +296,7 @@ export default function Home() {
               </div>
             </Section>
           </div>
-        </Reveal>
+        </>
       )}
     </>
   );

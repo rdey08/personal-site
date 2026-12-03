@@ -7,7 +7,6 @@ import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
 import { FlagshipCard } from "@/components/FlagshipCard";
 import { SectionHeading } from "@/components/SectionHeading";
-import { Reveal } from "@/components/Reveal";
 import { ProjectCard } from "@/components/ProjectCard";
 
 export const metadata: Metadata = pageMetadata({
@@ -89,22 +88,20 @@ export default function ProjectsPage() {
       {grouped.map(
         (group) =>
           group.items.length > 0 && (
-            <Reveal key={group.title}>
-              <Section className="py-8">
-                <SectionHeading title={group.title} />
-                <div className="sd-cards card-grid grid gap-5 sm:grid-cols-2">
-                  {group.items.map((p) => (
-                    <ProjectCard
-                      key={p.meta.slug}
-                      project={p.meta}
-                      // A lone card would otherwise sit half-width beside an
-                      // empty column.
-                      spotlight={group.items.length === 1}
-                    />
-                  ))}
-                </div>
-              </Section>
-            </Reveal>
+            <Section key={group.title} className="py-8">
+              <SectionHeading title={group.title} />
+              <div className="sd-cards card-grid grid gap-5 sm:grid-cols-2">
+                {group.items.map((p) => (
+                  <ProjectCard
+                    key={p.meta.slug}
+                    project={p.meta}
+                    // A lone card would otherwise sit half-width beside an
+                    // empty column.
+                    spotlight={group.items.length === 1}
+                  />
+                ))}
+              </div>
+            </Section>
           ),
       )}
     </>
