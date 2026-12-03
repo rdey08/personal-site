@@ -23,7 +23,7 @@ import {
   GitHubIcon,
   LinkedInIcon,
   MailIcon,
-  OrcidIcon,
+  OrcidMonoIcon,
 } from "@/components/icons";
 
 const heroLink =
@@ -150,7 +150,7 @@ export default function Home() {
                   rel="me noopener noreferrer"
                   className={heroLink}
                 >
-                  <OrcidIcon />
+                  <OrcidMonoIcon />
                   ORCID
                 </a>
               )}

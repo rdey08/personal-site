@@ -65,6 +65,25 @@ export function ArrowRightIcon({
   );
 }
 
+// ORCID iD drawn in the stroke set (circle + "iD", currentColor), for rows
+// of monochrome icons like the hero links, where the green mark below stood
+// out from its neighbours (Rupak, 2026-12-03). ORCID's guidelines allow a
+// single-color iD where the green one does not fit.
+export function OrcidMonoIcon({
+  className = "h-4 w-4",
+}: {
+  className?: string;
+}) {
+  return (
+    <svg {...base} className={className}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M8.2 10.6v5.6" />
+      <path d="M8.2 7.7h.01" />
+      <path d="M11.2 10.6v5.6h1.9a2.8 2.8 0 0 0 0-5.6z" />
+    </svg>
+  );
+}
+
 // ORCID iD mark. Deliberately not part of the stroke set above: ORCID's
 // display guidelines ask that the iD be shown with its own green mark, so
 // this one carries brand color and a filled path rather than currentColor.
