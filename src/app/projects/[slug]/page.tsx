@@ -72,6 +72,9 @@ export default async function ProjectPage({
 
   const metaRows = [
     ...(meta.role ? [{ label: "Role", value: meta.role }] : []),
+    ...(meta.supervisor
+      ? [{ label: "Supervisor", value: meta.supervisor }]
+      : []),
     {
       label: "Period",
       value: formatPeriod({ start: meta.period.start, end: meta.period.end }),

@@ -42,6 +42,9 @@ export const researchThreadSchema = z.object({
   slug,
   role: z.string().min(1),
   org: z.string().min(1),
+  // Faculty advisor, as named on the resume. Rendered as an "Advisor" row on
+  // the detail page; faculty readers look for it.
+  advisor: z.string().min(1).optional(),
   period: z.object({
     start: yearMonth,
     end: z.union([yearMonth, z.literal("present")]),
@@ -72,6 +75,9 @@ export const projectSchema = z
     title: z.string().min(1),
     slug,
     role: z.string().min(1).optional(), // mainly for leadership entries
+    // Supervisor for professional work, as named on the resume. Rendered as a
+    // "Supervisor" row on the detail page.
+    supervisor: z.string().min(1).optional(),
     period: z.object({
       start: yearMonth,
       end: z.union([yearMonth, z.literal("present")]).optional(),

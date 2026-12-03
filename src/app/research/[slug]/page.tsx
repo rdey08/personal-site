@@ -74,6 +74,7 @@ export default async function ResearchThreadPage({
         meta={[
           { label: "Role", value: meta.role },
           { label: "Lab", value: meta.org },
+          ...(meta.advisor ? [{ label: "Advisor", value: meta.advisor }] : []),
           { label: "Period", value: formatPeriod(meta.period) },
         ]}
         chips={meta.methods}
