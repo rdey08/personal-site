@@ -95,6 +95,7 @@ export default async function ProjectPage({
         title={meta.title}
         description={meta.summary}
         path={`/projects/${slug}`}
+        datePublished={`${meta.period.start}-01`}
         sectionName="Projects"
         sectionPath="/projects"
       />

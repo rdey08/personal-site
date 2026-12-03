@@ -65,6 +65,7 @@ export default async function ResearchThreadPage({
         title={meta.title}
         description={meta.summary}
         path={`/research/${slug}`}
+        datePublished={`${meta.period.start}-01`}
         sectionName="Research"
         sectionPath="/research"
       />

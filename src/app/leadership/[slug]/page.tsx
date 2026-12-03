@@ -65,6 +65,7 @@ export default async function LeadershipDetailPage({
         title={meta.title}
         description={meta.summary}
         path={`/leadership/${slug}`}
+        datePublished={`${meta.period.start}-01`}
         sectionName="Leadership"
         sectionPath="/leadership"
       />

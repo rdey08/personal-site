@@ -4,16 +4,21 @@ import { JsonLd } from "./JsonLd";
 
 // schema.org TechArticle + BreadcrumbList for the flagship write-ups, so
 // search engines understand both the article and where it sits in the site.
+// datePublished is the period start (the same date og:published_time
+// carries) and image is the route's own generated OG card, the two fields
+// Google recommends for articles.
 export function ArticleJsonLd({
   title,
   description,
   path,
+  datePublished,
   sectionName,
   sectionPath,
 }: {
   title: string;
   description: string;
   path: string;
+  datePublished: string;
   sectionName: string;
   sectionPath: string;
 }) {
@@ -28,6 +33,8 @@ export function ArticleJsonLd({
         description,
         url,
         mainEntityOfPage: url,
+        datePublished,
+        image: `${url}/opengraph-image`,
         author: {
           "@type": "Person",
           name: site.name,

@@ -43,7 +43,9 @@ export function GET() {
           "",
           ...publications.map(
             ({ meta }) =>
-              `- ${meta.authors.join("; ")}. ${meta.title}. ${meta.venue}, ${meta.year}.` +
+              // An author list ending in an initial ("Miller, N.") already
+              // has its period, so don't add a second one.
+              `- ${meta.authors.join("; ").replace(/\.$/, "")}. ${meta.title}. ${meta.venue}, ${meta.year}.` +
               (meta.abstractId ? ` Abstract ${meta.abstractId}.` : "") +
               ` (${meta.type}, ${meta.status})` +
               (meta.href ? ` ${meta.href}` : ""),
@@ -80,6 +82,7 @@ export function GET() {
     `- Website: ${SITE_URL}`,
     `- GitHub: ${site.meta.links.github}`,
     `- LinkedIn: ${site.meta.links.linkedin}`,
+    ...(site.meta.links.orcid ? [`- ORCID: ${site.meta.links.orcid}`] : []),
     `- CV: ${SITE_URL}/cv`,
     "",
   ];

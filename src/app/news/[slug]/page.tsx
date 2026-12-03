@@ -22,7 +22,9 @@ export async function generateMetadata({
   const item = getNewsItem(slug);
   if (!item) return {};
   return pageMetadata({
-    title: item.meta.text,
+    // The item text is a full sentence; drop its closing period so the tab
+    // and link-preview title read "... AGU26 · Rupak Dey", not "AGU26. · ...".
+    title: item.meta.text.replace(/\.$/, ""),
     description: item.meta.text,
     path: `/news/${slug}`,
     publishedTime: item.meta.date,
