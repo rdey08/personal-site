@@ -4,6 +4,9 @@ import { z } from "zod";
  * Frontmatter schemas for everything under /content.
  * Validation runs at build time; a bad field fails `next build` with the
  * offending file and field named (see src/lib/content.ts).
+ *
+ * Every object is strict: an unknown key (a typo like `featurd: true`) fails
+ * the build instead of being silently dropped.
  */
 
 const yearMonth = z
@@ -17,7 +20,7 @@ const slug = z
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "expected kebab-case slug");
 
 // content/site.mdx, singleton. Body: research-interest statement (MDX).
-export const siteSchema = z.object({
+export const siteSchema = z.strictObject({
   name: z.string().min(1),
   // Small-caps identity line above the name (degree · affiliation).
   eyebrow: z.string().min(1).optional(),
@@ -26,7 +29,7 @@ export const siteSchema = z.object({
   tagline: z.string().min(1),
   email: z.email(),
   location: z.string().min(1),
-  links: z.object({
+  links: z.strictObject({
     github: z.url(),
     linkedin: z.url(),
     scholar: z.url().optional(),
@@ -37,7 +40,7 @@ export const siteSchema = z.object({
 export type Site = z.infer<typeof siteSchema>;
 
 // content/research/*.mdx, body: the deep write-up (MDX).
-export const researchThreadSchema = z.object({
+export const researchThreadSchema = z.strictObject({
   title: z.string().min(1),
   slug,
   role: z.string().min(1),
@@ -45,7 +48,7 @@ export const researchThreadSchema = z.object({
   // Faculty advisor, as named on the resume. Rendered as an "Advisor" row on
   // the detail page; faculty readers look for it.
   advisor: z.string().min(1).optional(),
-  period: z.object({
+  period: z.strictObject({
     start: yearMonth,
     end: z.union([yearMonth, z.literal("present")]),
   }),
@@ -57,7 +60,7 @@ export const researchThreadSchema = z.object({
 export type ResearchThread = z.infer<typeof researchThreadSchema>;
 
 // content/publications/*.mdx, frontmatter only.
-export const publicationSchema = z.object({
+export const publicationSchema = z.strictObject({
   authors: z.array(z.string().min(1)).min(1),
   title: z.string().min(1),
   venue: z.string().min(1),
@@ -75,14 +78,14 @@ export type Publication = z.infer<typeof publicationSchema>;
 // content/projects/*.mdx, body required for flagship tier (deep write-up,
 // rendered at /projects/[slug]); optional short paragraphs otherwise.
 export const projectSchema = z
-  .object({
+  .strictObject({
     title: z.string().min(1),
     slug,
     role: z.string().min(1).optional(), // mainly for leadership entries
     // Supervisor for professional work, as named on the resume. Rendered as a
     // "Supervisor" row on the detail page.
     supervisor: z.string().min(1).optional(),
-    period: z.object({
+    period: z.strictObject({
       start: yearMonth,
       end: z.union([yearMonth, z.literal("present")]).optional(),
     }),
@@ -91,7 +94,7 @@ export const projectSchema = z
     award: z.string().min(1).optional(),
     context: z.string().min(1).optional(), // e.g. "Built at a hackathon"
     links: z
-      .object({
+      .strictObject({
         github: z.url().optional(),
         demo: z.url().optional(),
         // Public account for an organization, used by leadership entries. Its
@@ -130,7 +133,7 @@ export const projectSchema = z
 export type Project = z.infer<typeof projectSchema>;
 
 // content/cv.mdx, singleton. Body: the HTML CV facts (education, summary).
-export const cvSchema = z.object({
+export const cvSchema = z.strictObject({
   // YYYY-MM, not free text: the page runs it through formatMonthLong, and a
   // string Date cannot parse renders a literal "Invalid Date" on the page.
   updated: yearMonth.optional(),
@@ -140,7 +143,7 @@ export type Cv = z.infer<typeof cvSchema>;
 // content/news/*.md, one item per file, sorted by date desc. The body
 // (optional) is the story shown on the item's own page at /news/[slug];
 // href points at related work and renders there as a "Related" link.
-export const newsItemSchema = z.object({
+export const newsItemSchema = z.strictObject({
   date: isoDate,
   slug,
   text: z.string().min(1),
@@ -151,7 +154,7 @@ export const newsItemSchema = z.object({
   // instead of hiding in a trailing sentence only click-through readers see.
   coverage: z
     .array(
-      z.object({
+      z.strictObject({
         outlet: z.string().min(1),
         href: z.url(),
       }),
