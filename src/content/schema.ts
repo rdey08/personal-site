@@ -60,7 +60,7 @@ export const publicationSchema = z.object({
   venue: z.string().min(1),
   year: z.number().int(),
   type: z.enum(["poster", "paper", "abstract", "talk"]),
-  status: z.enum(["accepted", "published", "in-review"]),
+  status: z.enum(["accepted", "presented", "published", "in-review"]),
   href: z.url().optional(),
 });
 export type Publication = z.infer<typeof publicationSchema>;
