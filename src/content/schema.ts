@@ -27,6 +27,11 @@ export const siteSchema = z.strictObject({
   // One-line availability signal (e.g. "Seeking PhD positions, Fall 20XX").
   availability: z.string().min(1).optional(),
   tagline: z.string().min(1),
+  // Sitewide meta description (home page, default for every route, and the
+  // web manifest, which prefixes the name).
+  description: z.string().min(1),
+  // schema.org Person.knowsAbout on the home page.
+  knowsAbout: z.array(z.string().min(1)).min(1),
   email: z.email(),
   location: z.string().min(1),
   links: z.strictObject({
@@ -48,6 +53,9 @@ export const researchThreadSchema = z.strictObject({
   // Faculty advisor, as named on the resume. Rendered as an "Advisor" row on
   // the detail page; faculty readers look for it.
   advisor: z.string().min(1).optional(),
+  // The thread's standing (e.g. "Senior thesis"), shown as the card eyebrow
+  // on /research. Falls back to "Research" when unset.
+  standing: z.string().min(1).optional(),
   period: z.strictObject({
     start: yearMonth,
     end: z.union([yearMonth, z.literal("present")]),
@@ -162,3 +170,19 @@ export const newsItemSchema = z.strictObject({
     .default([]),
 });
 export type NewsItem = z.infer<typeof newsItemSchema>;
+
+// content/pages.mdx, singleton, frontmatter only: copy for the index pages.
+const pageCopy = z.strictObject({
+  title: z.string().min(1), // <title> and og:title
+  heading: z.string().min(1).optional(), // visible h1 when it differs
+  lead: z.string().min(1).optional(),
+  description: z.string().min(1), // meta description
+});
+export const pagesSchema = z.strictObject({
+  research: pageCopy,
+  projects: pageCopy,
+  leadership: pageCopy,
+  news: pageCopy,
+  cv: pageCopy,
+});
+export type Pages = z.infer<typeof pagesSchema>;

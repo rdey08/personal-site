@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
-import { getNews } from "@/lib/content";
+import { getNews, getPages } from "@/lib/content";
 import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { NewsList } from "@/components/NewsList";
 
+const copy = getPages().news;
+
 export const metadata: Metadata = pageMetadata({
-  title: "News",
-  description: "Milestones and updates: research, awards, and events.",
+  title: copy.title,
+  description: copy.description,
   path: "/news",
 });
 
@@ -26,7 +28,7 @@ export default function NewsPage() {
 
   return (
     <>
-      <PageHeader title="News" lead="Milestones and updates, newest first." />
+      <PageHeader title={copy.heading ?? copy.title} lead={copy.lead} />
       {[...byYear.entries()].map(([year, items]) => (
         <Section key={year} className="py-6">
           <SectionHeading title={year} />

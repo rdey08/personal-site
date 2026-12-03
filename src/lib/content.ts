@@ -5,12 +5,14 @@ import type { z } from "zod";
 import {
   cvSchema,
   newsItemSchema,
+  pagesSchema,
   projectSchema,
   publicationSchema,
   researchThreadSchema,
   siteSchema,
   type Cv,
   type NewsItem,
+  type Pages,
   type Project,
   type Publication,
   type ResearchThread,
@@ -88,6 +90,11 @@ export function getSite(): Entry<Site> {
 
 export function getCv(): Entry<Cv> {
   return load(cvSchema, "cv.mdx");
+}
+
+/** Copy for the index pages (title, heading, lead, meta description). */
+export function getPages(): Pages {
+  return load(pagesSchema, "pages.mdx").meta;
 }
 
 export function getResearchThreads(): Entry<ResearchThread>[] {

@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
-import { getProjects } from "@/lib/content";
+import { getPages, getProjects } from "@/lib/content";
 import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
 import { LeadershipList } from "@/components/LeadershipList";
 
+const copy = getPages().leadership;
+
 export const metadata: Metadata = pageMetadata({
-  title: "Leadership",
-  description:
-    "Leadership and community: founding the CS Student Association, launching hackNMSU, and service across NMSU.",
+  title: copy.title,
+  description: copy.description,
   path: "/leadership",
 });
 
@@ -17,10 +18,7 @@ export default function LeadershipPage() {
 
   return (
     <>
-      <PageHeader
-        title="Leadership & Community"
-        lead="Building the communities I wanted to be part of: student organizations, a first-of-its-kind hackathon, and mentoring."
-      />
+      <PageHeader title={copy.heading ?? copy.title} lead={copy.lead} />
       <Section className="py-4">
         <div className="sd-rise">
           <LeadershipList items={leadership} />

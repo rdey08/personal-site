@@ -23,12 +23,7 @@ export function PersonJsonLd() {
       site.links.scholar,
       site.links.orcid,
     ].filter(Boolean),
-    knowsAbout: [
-      "Machine Learning",
-      "Deep Learning",
-      "Applied Artificial Intelligence",
-      "Software Engineering",
-    ],
+    knowsAbout: site.knowsAbout,
   };
   return <JsonLd data={data} />;
 }

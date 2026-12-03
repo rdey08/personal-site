@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
-import { getPublications, getResearchThreads, getSite } from "@/lib/content";
+import {
+  getPages,
+  getPublications,
+  getResearchThreads,
+  getSite,
+} from "@/lib/content";
 import { formatPeriod } from "@/lib/format";
 import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
@@ -9,10 +14,11 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { PublicationList } from "@/components/PublicationList";
 import { OrcidIcon } from "@/components/icons";
 
+const copy = getPages().research;
+
 export const metadata: Metadata = pageMetadata({
-  title: "Research",
-  description:
-    "Applied machine learning research (multi-branch LSTMs for predicting rangeland herbaceous biomass) and academic presentations.",
+  title: copy.title,
+  description: copy.description,
   path: "/research",
 });
 
@@ -23,10 +29,7 @@ export default function ResearchPage() {
 
   return (
     <>
-      <PageHeader
-        title="Research"
-        lead="Applied machine learning for scientific problems: fusing messy, multi-modal real-world data into predictions scientists can use."
-      />
+      <PageHeader title={copy.heading ?? copy.title} lead={copy.lead} />
 
       {/* Two numbered sections of equal weight. Publications used to sit at
           the bottom under a small unnumbered heading, below a full-width card,
@@ -45,7 +48,7 @@ export default function ResearchPage() {
               // standing (senior thesis) is what a reader does not already
               // know. On the homepage the eyebrow stays "Research", where it
               // is doing real work distinguishing the card from "Engineering".
-              eyebrow="Senior thesis"
+              eyebrow={t.meta.standing ?? "Research"}
               title={t.meta.title}
               metaLine={`${t.meta.org} · ${formatPeriod(t.meta.period)}`}
               summary={t.meta.summary}

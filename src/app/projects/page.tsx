@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
-import { getProjects } from "@/lib/content";
+import { getPages, getProjects } from "@/lib/content";
 import { formatPeriod } from "@/lib/format";
 import type { Project } from "@/content/schema";
 import { PageHeader } from "@/components/PageHeader";
@@ -9,10 +9,11 @@ import { FlagshipCard } from "@/components/FlagshipCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ProjectCard } from "@/components/ProjectCard";
 
+const copy = getPages().projects;
+
 export const metadata: Metadata = pageMetadata({
-  title: "Projects",
-  description:
-    "Software engineering and projects: ELSA for NASA's Planetary Data System, plus hackathon and coursework builds.",
+  title: copy.title,
+  description: copy.description,
   path: "/projects",
 });
 
@@ -60,10 +61,7 @@ export default function ProjectsPage() {
 
   return (
     <>
-      <PageHeader
-        title="Projects"
-        lead="From research infrastructure at NASA's Planetary Data System to hackathon builds and coursework."
-      />
+      <PageHeader title={copy.heading ?? copy.title} lead={copy.lead} />
 
       {flagship.length > 0 && (
         <Section className="py-4">

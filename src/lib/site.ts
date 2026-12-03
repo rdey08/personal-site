@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getSite } from "@/lib/content";
 
 // Canonical site constants. Every file that needs the production origin or
 // the sitewide description imports it from here, so a domain change is a
@@ -15,8 +16,8 @@ export const SITE_NAME = "Rupak Dey";
 // would cost the name in the browser tab and in bookmarks, which is the more
 // expensive loss.
 
-export const SITE_DESCRIPTION =
-  "Applied machine learning research (NMSU KDD Lab) and research-data software engineering (NASA Planetary Data System).";
+// Wording lives in content/site.mdx (`description`).
+export const SITE_DESCRIPTION = getSite().meta.description;
 
 /** Absolute URL for a site-relative path ("/research/x" -> full URL). */
 export function absoluteUrl(path: string): string {
