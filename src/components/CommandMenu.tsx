@@ -140,20 +140,36 @@ export function CommandMenu({ commands }: { commands: Command[] }) {
             className="w-full bg-transparent py-3.5 text-base text-ink-strong outline-none placeholder:text-ink-faint"
           />
         </div>
+        {/* Outside the listbox: a listbox may only own options and groups.
+            role=status announces the empty state as the query changes. */}
+        <p
+          role="status"
+          className={
+            filtered.length === 0
+              ? "px-3 py-6 text-center text-sm text-ink-faint"
+              : "sr-only"
+          }
+        >
+          {filtered.length === 0 ? "No matches." : ""}
+        </p>
         <div
           id="command-menu-list"
           aria-label="Commands"
-          className="max-h-[50vh] overflow-y-auto p-2"
+          className="max-h-[50vh] overflow-y-auto p-2 empty:hidden"
           role="listbox"
         >
-          {filtered.length === 0 && (
-            <p className="px-3 py-6 text-center text-sm text-ink-faint">
-              No matches.
-            </p>
-          )}
-          {groups.map((group) => (
-            <div key={group}>
-              <p className="px-3 pt-3 pb-1 text-xs font-semibold tracking-[0.08em] text-ink-faint uppercase">
+          {groups.map((group, g) => (
+            // Each heading names its group for screen readers, which would
+            // otherwise read one flat list with stray labels inside it.
+            <div
+              key={group}
+              role="group"
+              aria-labelledby={`command-group-${g}`}
+            >
+              <p
+                id={`command-group-${g}`}
+                className="px-3 pt-3 pb-1 text-xs font-semibold tracking-[0.08em] text-ink-faint uppercase"
+              >
                 {group}
               </p>
               {filtered
@@ -168,6 +184,9 @@ export function CommandMenu({ commands }: { commands: Command[] }) {
                       type="button"
                       role="option"
                       aria-selected={i === active}
+                      // Focus stays in the combobox; arrows move the active
+                      // option. Tab should leave the dialog's list, not walk it.
+                      tabIndex={-1}
                       onMouseEnter={() => setActive(i)}
                       onClick={() => run(cmd)}
                       className={`flex w-full items-center justify-between rounded-sm px-3 py-2 text-left text-sm transition-colors duration-(--duration-fast) ${
@@ -178,7 +197,10 @@ export function CommandMenu({ commands }: { commands: Command[] }) {
                     >
                       <span className="truncate">{cmd.label}</span>
                       {cmd.href && !cmd.href.startsWith("/") && (
-                        <span className="ml-3 shrink-0 text-xs text-ink-faint">
+                        <span
+                          aria-hidden="true"
+                          className="ml-3 shrink-0 text-xs text-ink-faint"
+                        >
                           ↗
                         </span>
                       )}
