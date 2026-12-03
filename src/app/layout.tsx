@@ -71,8 +71,8 @@ const themeScript = `(function(){try{var m=localStorage.getItem('theme');if(m!==
 
 // First-visit intro veil (home page, once per session). Armed before first
 // paint so the plain paper cover (globals.css, html.intro-veil::before) hides
-// the page from the very first frame; it fades itself away after 3s as a
-// failsafe if the JS bundle never arrives. Once hydrated, SiteAnimations
+// the page from the very first frame; it fades itself away after 1.2s as a
+// failsafe if the JS bundle is slow or never arrives. Once hydrated, SiteAnimations
 // (reading __introVeilAt) swaps the cover for the staged intro: name rises,
 // accent stroke draws, paper slats lift. No-JS visitors never run this,
 // reduced motion skips it, and a throwing sessionStorage (private modes)

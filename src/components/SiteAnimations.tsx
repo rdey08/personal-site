@@ -234,8 +234,11 @@ export function SiteAnimations() {
           // name-card reveal and the hero starts as the slats lift. On client
           // navs the timestamp is stale and everything runs immediately.
           const veilAt = window.__introVeilAt;
+          // 1.2s matches the CSS cover's failsafe: on a device slow enough
+          // that hydration misses it, the intro is skipped and the hero
+          // simply enters, rather than holding a blank page longer.
           const veilFresh =
-            typeof veilAt === "number" && Date.now() - veilAt < 3000;
+            typeof veilAt === "number" && Date.now() - veilAt < 1200;
 
           // Builds the intro stage over the page and returns the timeline
           // moment (seconds from now) when the reveal starts, which the hero
@@ -287,53 +290,55 @@ export function SiteAnimations() {
             });
             splits.push(nameSplit);
 
-            // Pacing (tuned 2026-07: Rupak wanted the intro unhurried): the
-            // letters take their time rising, the finished card holds for a
-            // beat, and the slat lift + name flight are long and deliberate.
+            // Pacing (2026-12, Rupak: shorten to about 1.2s; it was ~3.2s):
+            // letters rise 0 to 0.45s, the stroke draws 0.3 to 0.55s, the
+            // slats lift from 0.55s and the name lands in the hero by ~1.2s.
+            // Same choreography, compressed; the hero enters at 0.55s.
+            const REVEAL_AT = 0.55;
             const intro = gsap.timeline();
             intro
               .from(
                 nameSplit.chars,
                 {
                   yPercent: 120,
-                  duration: 1.1,
-                  stagger: 0.05,
+                  duration: 0.35,
+                  stagger: 0.012,
                   ease: "power4.out",
                 },
-                0.1,
+                0.02,
               )
               .from(
                 rule,
                 {
                   scaleX: 0,
                   transformOrigin: "left center",
-                  duration: 0.85,
+                  duration: 0.25,
                   ease: "power3.inOut",
                 },
-                0.75,
+                0.3,
               )
               // Back to one plain text node (visually identical at rest) so
               // the morph transforms a single clean element, not char masks.
-              .add(() => nameSplit.revert(), 1.6)
+              .add(() => nameSplit.revert(), REVEAL_AT)
               .to(
                 rule,
                 {
                   scaleX: 0,
                   transformOrigin: "right center",
-                  duration: 0.55,
+                  duration: 0.2,
                   ease: "power3.in",
                 },
-                1.75,
+                REVEAL_AT,
               )
               .to(
                 slats,
                 {
                   yPercent: -100,
-                  duration: 1.1,
-                  stagger: 0.085,
+                  duration: 0.55,
+                  stagger: 0.025,
                   ease: "power4.inOut",
                 },
-                1.9,
+                REVEAL_AT,
               )
               // FLIP: measured live at this moment (page laid out at scroll
               // 0 beneath the stage), the card name travels and scales onto
@@ -346,7 +351,7 @@ export function SiteAnimations() {
                   y: dst.top - src.top,
                   scale: dst.width / src.width,
                   transformOrigin: "0 0",
-                  duration: 1.25,
+                  duration: 0.65,
                   ease: "power3.inOut",
                   onComplete: () => {
                     gsap.set(heroNameEl, { autoAlpha: 1 });
@@ -355,9 +360,9 @@ export function SiteAnimations() {
                     root.style.overflow = "";
                   },
                 });
-              }, 1.9);
+              }, REVEAL_AT);
             // Hero starts as the slats lift and the name is in flight.
-            return 1.9;
+            return REVEAL_AT;
           };
           gsap.to(q(".sd-drift"), {
             y: 64,
@@ -404,6 +409,10 @@ export function SiteAnimations() {
             // On a first visit the intro stage plays over the page; the hero
             // and header hold until its reveal moment (0 on later visits).
             const revealAt = veilFresh ? buildIntro() : 0;
+            // Missed the window (slow hydration): drop the pre-paint cover
+            // now so the hero entrance below is seen, instead of playing
+            // behind a cover that is still waiting out its CSS failsafe.
+            if (revealAt === 0) root.classList.remove("intro-veil");
 
             const header = document.querySelector("header");
             if (revealAt > 0 && header) {

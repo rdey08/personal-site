@@ -509,7 +509,7 @@ h4 {
  *  1. Pre-paint cover. The inline script in layout.tsx adds .intro-veil to
  *     <html> before first paint, so this plain paper panel hides the page
  *     from the very first frame. Failsafe: if the JS bundle never arrives,
- *     it fades itself away after 3s so content can never stay hidden.
+ *     it fades itself away after 1.2s so content can never stay hidden.
  *  2. GSAP stage. Once hydrated (and fonts are ready), SiteAnimations
  *     replaces the cover with .intro-stage: the name rises through a mask,
  *     the accent stroke draws, then the paper splits into vertical slats
@@ -525,7 +525,7 @@ h4 {
     inset: 0;
     z-index: 80;
     background: var(--paper);
-    animation: veil-failsafe 0.6s ease 3s both;
+    animation: veil-failsafe 0.6s ease 1.2s both;
   }
 }
 
