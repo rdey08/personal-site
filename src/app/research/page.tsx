@@ -13,6 +13,7 @@ import { FlagshipCard } from "@/components/FlagshipCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PublicationList } from "@/components/PublicationList";
 import { OrcidIcon } from "@/components/icons";
+import { PublicationsJsonLd } from "@/components/PublicationsJsonLd";
 
 const copy = getPages().research;
 
@@ -63,6 +64,7 @@ export default function ResearchPage() {
         <>
           {/* id so /research#publications is a stable deep link: the homepage
               block and any external reference point here. */}
+          <PublicationsJsonLd publications={publications} />
           <Section id="publications" className="scroll-mt-24 py-12">
             <SectionHeading index="02" title="Publications & Presentations" />
             <div className="sd-rise">
