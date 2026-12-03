@@ -13,6 +13,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import matter from "gray-matter";
 
 const ROOTS = ["content", "src"];
 const EXTENSIONS = new Set([".md", ".mdx", ".ts", ".tsx", ".css", ".json"]);
@@ -88,6 +89,53 @@ if (!ci) {
     }
   } catch {
     // Freshness is a convenience check; never let it break the real gate.
+  }
+}
+
+// Stale-event check. Warn-only: never fails CI, because whether an event
+// happened is a fact only Rupak can confirm. It flags (a) a publication whose
+// date has passed while its status still says "accepted", and (b) a news
+// story still in future tense ("coming to", "will be presented") that quotes
+// the title of a publication whose date has passed.
+{
+  const today = new Date().toISOString().slice(0, 10);
+  const squash = (t) =>
+    String(t ?? "")
+      .replace(/\s+/g, " ")
+      .trim();
+  const dirOf = (d) =>
+    fs.existsSync(d)
+      ? fs
+          .readdirSync(d)
+          .filter((f) => /\.mdx?$/.test(f))
+          .map((f) => path.join(d, f).replaceAll("\\", "/"))
+      : [];
+  const read = (file) => matter(fs.readFileSync(file, "utf8"));
+  const past = []; // titles of publications whose date has passed
+  const stale = [];
+  for (const file of dirOf("content/publications")) {
+    const { data } = read(file);
+    if (!data.date || String(data.date) >= today) continue;
+    past.push(squash(data.title));
+    if (data.status === "accepted") {
+      stale.push(
+        `${file}: dated ${data.date} but status is still "accepted" (presented?)`,
+      );
+    }
+  }
+  for (const file of dirOf("content/news")) {
+    const body = squash(read(file).content);
+    const future = /\b(coming to|will be presented|will present)\b/i;
+    if (future.test(body) && past.some((t) => body.includes(t))) {
+      stale.push(
+        `${file}: future tense about a publication whose date has passed`,
+      );
+    }
+  }
+  if (stale.length) {
+    console.log("check:facts stale-event warning (never fails CI):");
+    for (const line of stale) console.log(`  ${line}`);
+    console.log("");
   }
 }
 

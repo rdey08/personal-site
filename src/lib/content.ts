@@ -110,8 +110,10 @@ export function getResearchThread(
 }
 
 export function getPublications(): Entry<Publication>[] {
-  return loadDir(publicationSchema, "publications").sort(
-    (a, b) => b.meta.year - a.meta.year,
+  // Newest first: by date when set, else by year (as January 1st).
+  const when = (p: Publication) => p.date ?? `${p.year}-01-01`;
+  return loadDir(publicationSchema, "publications").sort((a, b) =>
+    when(b.meta).localeCompare(when(a.meta)),
   );
 }
 

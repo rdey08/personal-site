@@ -73,6 +73,10 @@ export const publicationSchema = z.strictObject({
   title: z.string().min(1),
   venue: z.string().min(1),
   year: z.number().int(),
+  // First day of the meeting or the presentation date. Sorts the list
+  // (newest first), dates the ScholarlyArticle JSON-LD, and drives the
+  // warn-only stale-status check in scripts/check-facts.mjs.
+  date: isoDate.optional(),
   type: z.enum(["poster", "paper", "abstract", "talk"]),
   status: z.enum(["accepted", "presented", "published", "in-review"]),
   // Link to the abstract (meeting program or ADS); the title links to it.
