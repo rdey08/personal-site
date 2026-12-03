@@ -195,8 +195,8 @@ export default function Home() {
       </Reveal>
 
       {/* Publications, directly under Selected work. Two conference posters
-          are among the strongest signals this site carries for the audience
-          the hero pill names, and they used to be reachable only by opening
+          are among the strongest signals this site carries for faculty and
+          research readers, and they used to be reachable only by opening
           /research and scrolling past the thread card. Cheap to show: at this
           count the whole list fits, so the homepage carries the real citations
           rather than a teaser. */}
@@ -255,8 +255,9 @@ export default function Home() {
       {/* News: 5 most recent; the rest live at /news. Scroll signature:
           a recessed full-bleed band, rows rising into it. Deliberately the
           last section: this is a showcase site, so the page closes on recent
-          activity, not a pitch; contact lives in the hero and the footer,
-          and the hero availability pill is the only "seeking" signal. */}
+          activity, not a pitch; contact lives in the hero and the footer.
+          The optional hero availability pill (site.mdx `availability`) is
+          the only place a "seeking" signal belongs; it is unset for now. */}
       {news.length > 0 && (
         <Reveal>
           {/* -mb-28 cancels the footer's global mt-28 so the recessed band
