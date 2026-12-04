@@ -329,18 +329,19 @@ export function SiteAnimations() {
             });
             splits.push(nameSplit);
 
-            // Pacing (2026-12, Rupak: shorten to about 1.2s; it was ~3.2s):
-            // letters rise 0 to 0.45s, the stroke draws 0.3 to 0.55s, the
-            // slats lift from 0.55s and the name lands in the hero by ~1.2s.
-            // Same choreography, compressed; the hero enters at 0.55s.
-            const REVEAL_AT = 0.55;
+            // Pacing (Rupak, 2026-12-03: about 2.0s, between the original
+            // ~3.2s and the 1.2s cut, which felt rushed): letters rise 0 to
+            // ~0.75s, the stroke draws 0.5 to 0.95s, the name holds alone a
+            // beat, the slats lift from 1.05s and the name lands in the hero
+            // by ~2.0s. The hero enters at 1.05s. A scroll ends it at once.
+            const REVEAL_AT = 1.05;
             const intro = gsap.timeline();
             intro
               .from(
                 nameSplit.chars,
                 {
                   yPercent: 120,
-                  duration: 0.35,
+                  duration: 0.6,
                   stagger: 0.012,
                   ease: "power4.out",
                 },
@@ -351,10 +352,10 @@ export function SiteAnimations() {
                 {
                   scaleX: 0,
                   transformOrigin: "left center",
-                  duration: 0.25,
+                  duration: 0.45,
                   ease: "power3.inOut",
                 },
-                0.3,
+                0.5,
               )
               // Back to one plain text node (visually identical at rest) so
               // the morph transforms a single clean element, not char masks.
@@ -364,7 +365,7 @@ export function SiteAnimations() {
                 {
                   scaleX: 0,
                   transformOrigin: "right center",
-                  duration: 0.2,
+                  duration: 0.25,
                   ease: "power3.in",
                 },
                 REVEAL_AT,
@@ -373,7 +374,7 @@ export function SiteAnimations() {
                 slats,
                 {
                   yPercent: -100,
-                  duration: 0.55,
+                  duration: 0.8,
                   stagger: 0.025,
                   ease: "power4.inOut",
                 },
@@ -390,7 +391,7 @@ export function SiteAnimations() {
                   y: dst.top - src.top,
                   scale: dst.width / src.width,
                   transformOrigin: "0 0",
-                  duration: 0.65,
+                  duration: 0.95,
                   ease: "power3.inOut",
                   onComplete: () => {
                     removeListeners();
