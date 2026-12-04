@@ -216,8 +216,13 @@ export function SiteAnimations() {
             aria: "none",
           });
           splits.push(leadSplit);
+          // From 0.62, not 0.15: at 0.15 an unscrolled word measured 1.36:1
+          // against the paper (WCAG 1.4.3 needs 4.5:1 for this 21.6px
+          // text), and a reader who stops mid-scroll leaves words there.
+          // 0.62 keeps every resting point at or above 4.5:1 in both themes
+          // while the ink still visibly deepens as the paragraph scrolls in.
           gsap.from(leadSplit.words, {
-            opacity: 0.15,
+            opacity: 0.62,
             ease: "none",
             stagger: 0.05,
             scrollTrigger: {
