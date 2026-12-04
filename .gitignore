@@ -66,3 +66,7 @@ AGENTS.md
 /*.gif
 /*.mov
 /*.mp4
+
+# Local research output (deep-research notes and reports); never published.
+/research_notes/
+/reports/
