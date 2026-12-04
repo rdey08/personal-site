@@ -8,6 +8,7 @@ import { Mdx } from "@/lib/mdx";
 import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
 import { Prose } from "@/components/Prose";
+import { CvViewer } from "@/components/CvViewer";
 
 const copy = getPages().cv;
 
@@ -79,18 +80,15 @@ export default function CvPage() {
             {/* Aspect ratio comes from the page's own MediaBox (612x792pt), so
                 the whole CV is visible at once rather than clipped inside a
                 scrolling frame. toolbar=0 drops the viewer's grey chrome,
-                which the two actions above already replace. */}
+                which the two actions above already replace. Browsers with no
+                inline PDF viewer (Android) get an Open button instead. */}
             {/* Browsers print an iframe blank or as its first page only, so
                 print gets the PDF's address instead of the frame. */}
             <p className="hidden text-ink print:block">
               CV (PDF): {absoluteUrl(site.cvPdf).replace(/^https?:\/\//, "")}
             </p>
             <div className="rounded-[6px] border border-line-strong bg-paper-raised p-2.5 shadow-[var(--shadow-print)] print:hidden">
-              <iframe
-                src={`${site.cvPdf}#toolbar=0&navpanes=0&view=Fit`}
-                title="Rupak Dey's CV (PDF)"
-                className="aspect-[612/792] w-full rounded-[2px] border-0 bg-paper-raised"
-              />
+              <CvViewer src={site.cvPdf} title="Rupak Dey's CV (PDF)" />
             </div>
           </div>
         </Section>
