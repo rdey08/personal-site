@@ -62,9 +62,14 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-[color-mix(in_srgb,var(--paper)_86%,transparent)] backdrop-blur-md">
       <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-4 lg:max-w-5xl lg:px-8">
+        {/* Touch targets (WCAG 2.5.5, Apple 44pt): the wordmark gets a 44px
+            tall hit area via padding cancelled by negative margin, and the
+            icon buttons a 44px ::after hit area around their 36px face, so
+            nothing moves or looks different. gap-2 (was gap-1) keeps the two
+            44px areas from overlapping. */}
         <Link
           href="/"
-          className="font-serif text-lg font-medium tracking-tight text-ink-strong transition-colors duration-(--duration-fast) hover:text-accent"
+          className="-my-2 py-2 font-serif text-lg font-medium tracking-tight text-ink-strong transition-colors duration-(--duration-fast) hover:text-accent"
         >
           Rupak Dey
         </Link>
@@ -76,7 +81,7 @@ export function Header() {
           >
             <NavLinks />
           </nav>
-          <div className="ml-3 flex items-center gap-1">
+          <div className="ml-3 flex items-center gap-2">
             <CommandMenu commands={buildCommands()} />
             <ThemeToggle />
             <MobileNav />

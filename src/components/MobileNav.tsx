@@ -74,7 +74,7 @@ export function MobileNav() {
         aria-expanded={open}
         aria-controls="mobile-nav-panel"
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-sm text-ink-muted transition-colors duration-(--duration-fast) hover:bg-paper-sunken hover:text-ink-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="relative inline-flex h-9 w-9 items-center justify-center rounded-sm text-ink-muted after:absolute after:-inset-1 after:content-[''] transition-colors duration-(--duration-fast) hover:bg-paper-sunken hover:text-ink-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <svg
           aria-hidden="true"
