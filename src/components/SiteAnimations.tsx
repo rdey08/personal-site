@@ -30,6 +30,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
+// Phone browsers resize the viewport as their address bar shows and hides
+// while scrolling. By default every such resize re-measures all triggers
+// mid-scroll (visible jumps on iOS); this skips resizes that only change the
+// height by the toolbar's amount (GSAP docs, ScrollTrigger.config).
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 declare global {
   interface Window {
@@ -107,6 +112,8 @@ export function SiteAnimations() {
         const splits: SplitText[] = [];
         let cancelled = false;
         let introStage: HTMLDivElement | null = null;
+        // Set while the intro holds the page; called on unmount too.
+        let endIntroEarly: (() => void) | null = null;
 
         const hero = q('[data-gsap="name"]').length > 0;
 
@@ -287,10 +294,34 @@ export function SiteAnimations() {
             introStage.appendChild(nameWrap);
             document.body.appendChild(introStage);
             // The GSAP stage now covers the page; the pre-paint CSS cover
-            // (and its failsafe timer) can go. Scroll is locked while the
-            // stage is up so the FLIP measurement cannot drift.
+            // (and its failsafe timer) can go.
             root.classList.remove("intro-veil");
-            root.style.overflow = "hidden";
+
+            // The page is not scroll-locked. It used to be (overflow hidden for
+            // the whole intro, so the name's flight, which targets the hero
+            // position measured at REVEAL_AT, could not drift), which made
+            // every swipe or wheel turn in the first ~1.6s do nothing. Instead
+            // the first real scroll (wheel, touch or keys alike) ends the intro
+            // on the spot: stage gone, name in place, flight cancelled before
+            // a stale measurement can matter. A tap without scrolling changes
+            // nothing; with no scroll the intro plays exactly as before.
+            let flip: gsap.core.Tween | null = null;
+            const removeListeners = () => {
+              window.removeEventListener("scroll", finish);
+              endIntroEarly = null;
+            };
+            const finish = () => {
+              if (!introStage) return;
+              removeListeners();
+              intro.kill();
+              flip?.kill();
+              nameSplit.revert();
+              gsap.set(heroNameEl, { autoAlpha: 1 });
+              introStage.remove();
+              introStage = null;
+            };
+            window.addEventListener("scroll", finish, { passive: true });
+            endIntroEarly = finish;
 
             const nameSplit = SplitText.create(nameLine, {
               type: "chars",
@@ -354,7 +385,7 @@ export function SiteAnimations() {
               .add(() => {
                 const src = nameLine.getBoundingClientRect();
                 const dst = heroNameEl.getBoundingClientRect();
-                gsap.to(nameLine, {
+                flip = gsap.to(nameLine, {
                   x: dst.left - src.left,
                   y: dst.top - src.top,
                   scale: dst.width / src.width,
@@ -362,10 +393,10 @@ export function SiteAnimations() {
                   duration: 0.65,
                   ease: "power3.inOut",
                   onComplete: () => {
+                    removeListeners();
                     gsap.set(heroNameEl, { autoAlpha: 1 });
                     introStage?.remove();
                     introStage = null;
-                    root.style.overflow = "";
                   },
                 });
               }, REVEAL_AT);
@@ -543,9 +574,9 @@ export function SiteAnimations() {
 
         return () => {
           cancelled = true;
+          endIntroEarly?.();
           splits.forEach((s) => s.revert());
           introStage?.remove();
-          root.style.overflow = "";
           root.classList.remove("intro-veil");
           root.classList.remove("gsap-active");
         };
