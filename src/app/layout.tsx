@@ -5,6 +5,7 @@ import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/lib/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SiteAnimations } from "@/components/SiteAnimations";
+import { THEME_COLOR } from "@/lib/theme";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -23,11 +24,14 @@ const newsreader = Newsreader({
 });
 
 // Browser-chrome color follows the active scheme (paper light / paper dark).
+// These media-keyed values are what a no-JS visitor gets; with JS the theme
+// script below and applyMode (src/lib/theme.ts) rewrite both to the theme the
+// site actually resolved, which can differ from the OS.
 export const viewport: Viewport = {
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfaf7" },
-    { media: "(prefers-color-scheme: dark)", color: "#131210" },
+    { media: "(prefers-color-scheme: light)", color: THEME_COLOR.light },
+    { media: "(prefers-color-scheme: dark)", color: THEME_COLOR.dark },
   ],
 };
 
@@ -67,7 +71,7 @@ export const metadata: Metadata = {
 // script cannot import), including the default "auto" mode: an explicit OS dark
 // preference wins, otherwise the device clock decides (dark 18:00-06:00). When
 // JS is off, data-theme stays unset and CSS prefers-color-scheme takes over.
-const themeScript = `(function(){try{var m=localStorage.getItem('theme');if(m!=='light'&&m!=='dark'){m='auto';}var r=m;if(m==='auto'){var h=new Date().getHours();var night=h<6||h>=18;var osDark=matchMedia('(prefers-color-scheme: dark)').matches;r=(osDark||night)?'dark':'light';}var d=document.documentElement;d.setAttribute('data-theme',r);d.setAttribute('data-theme-mode',m);}catch(e){}})();`;
+const themeScript = `(function(){try{var m=localStorage.getItem('theme');if(m!=='light'&&m!=='dark'){m='auto';}var r=m;if(m==='auto'){var h=new Date().getHours();var night=h<6||h>=18;var osDark=matchMedia('(prefers-color-scheme: dark)').matches;r=(osDark||night)?'dark':'light';}var d=document.documentElement;d.setAttribute('data-theme',r);d.setAttribute('data-theme-mode',m);var c=r==='dark'?'${THEME_COLOR.dark}':'${THEME_COLOR.light}';var t=document.querySelectorAll('meta[name="theme-color"]');for(var i=0;i<t.length;i++){t[i].setAttribute('content',c);}}catch(e){}})();`;
 
 // First-visit intro veil (home page, once per session). Armed before first
 // paint so the plain paper cover (globals.css, html.intro-veil::before) hides

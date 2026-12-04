@@ -19,6 +19,9 @@
 export type ThemeMode = "light" | "dark" | "auto";
 
 export const THEME_KEY = "theme";
+
+/** Browser-chrome colour per resolved theme (the --paper token of each). */
+export const THEME_COLOR = { light: "#fbfaf7", dark: "#131210" } as const;
 export const THEME_EVENT = "themechange";
 
 /** Night is 18:00–05:59 on the visitor's own device clock (their timezone). */
@@ -58,11 +61,25 @@ export function resolveMode(mode: ThemeMode): "light" | "dark" {
   return prefersDark() || isNight() ? "dark" : "light";
 }
 
+/**
+ * Point every theme-color meta at the resolved theme. The metas are keyed to
+ * prefers-color-scheme (right with JS off), but the site's theme can differ
+ * from the OS (auto goes dark at night; the toggle overrides), and Chrome on
+ * Android then painted a light address bar over a dark page or the reverse.
+ */
+export function syncThemeColor(resolved: "light" | "dark"): void {
+  document
+    .querySelectorAll('meta[name="theme-color"]')
+    .forEach((m) => m.setAttribute("content", THEME_COLOR[resolved]));
+}
+
 /** Reflect a mode onto <html> (both attributes). Does not persist. */
 export function applyMode(mode: ThemeMode): void {
   const d = document.documentElement;
-  d.setAttribute("data-theme", resolveMode(mode));
+  const resolved = resolveMode(mode);
+  d.setAttribute("data-theme", resolved);
   d.setAttribute("data-theme-mode", mode);
+  syncThemeColor(resolved);
 }
 
 /** Persist a mode, apply it, and notify listeners (toggle, other components). */
