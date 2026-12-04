@@ -60,7 +60,11 @@ function buildCommands(): Command[] {
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-[color-mix(in_srgb,var(--paper)_86%,transparent)] backdrop-blur-md">
+    // On short landscape screens (a phone turned sideways, about 390px tall)
+    // the sticky header plus a pinned section label covered over a fifth of
+    // the screen, so there it scrolls away with the page. relative, not
+    // static: the mobile menu panel is positioned from the header.
+    <header className="sticky top-0 z-40 border-b [@media(max-height:500px)]:relative border-line bg-[color-mix(in_srgb,var(--paper)_86%,transparent)] backdrop-blur-md">
       <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-4 lg:max-w-5xl lg:px-8">
         {/* Touch targets (WCAG 2.5.5, Apple 44pt): the wordmark gets a 44px
             tall hit area via padding cancelled by negative margin, and the

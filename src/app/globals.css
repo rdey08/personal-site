@@ -355,6 +355,14 @@ h4 {
     backdrop-filter: none;
   }
 }
+/* Short landscape screens: the header stops sticking (Header.tsx), so the
+ * labels that pin beneath it stay in the flow too. */
+@media (max-height: 500px) {
+  .section-sticky {
+    position: static;
+    backdrop-filter: none;
+  }
+}
 
 /* A card in a two-column grid can take the full row, so a section with an odd
  * count does not leave a hole on the last row and a section of one does not
