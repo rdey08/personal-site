@@ -50,7 +50,10 @@ export function DetailArticle({
           {title}
         </h1>
 
-        <dl className="mt-8 grid grid-cols-[max-content_1fr] gap-x-8 gap-y-2 border-y border-line py-5 text-sm">
+        {/* minmax(0,1fr), not 1fr: a bare 1fr track's minimum is its widest
+            unbreakable word, so a long URL value (a repo link) pushed the
+            grid past a 360px screen. overflow-wrap lets such values break. */}
+        <dl className="mt-8 grid grid-cols-[max-content_minmax(0,1fr)] gap-x-8 gap-y-2 border-y border-line py-5 text-sm [&_dd]:[overflow-wrap:anywhere]">
           {meta.map(({ label, value }) => (
             <div key={label} className="contents">
               <dt className="text-xs font-medium tracking-[0.08em] text-ink-faint uppercase">

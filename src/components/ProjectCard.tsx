@@ -107,7 +107,7 @@ export function ProjectCard({
               header uses, so a labelled row means the same thing on the card
               and on the page it links to. Pulling the role down here also
               fills the gap a short summary used to leave above the chips. */}
-          <dl className="mt-auto grid grid-cols-[max-content_1fr] gap-x-4 gap-y-2 pt-5 text-sm">
+          <dl className="mt-auto grid grid-cols-[max-content_minmax(0,1fr)] gap-x-4 gap-y-2 pt-5 text-sm [&_dd]:[overflow-wrap:anywhere]">
             {project.role && (
               <div className="contents">
                 <dt className="text-[0.6875rem] font-medium tracking-[0.08em] text-ink-faint uppercase">
