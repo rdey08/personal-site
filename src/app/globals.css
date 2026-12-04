@@ -275,10 +275,25 @@ h4 {
     opacity var(--duration-slow) var(--ease-out-expo),
     transform var(--duration-slow) var(--ease-out-expo);
 }
-.link-external:hover .link-arrow,
 .link-external:focus-visible .link-arrow {
   opacity: 1;
   transform: none;
+}
+/* Hover is a mouse affordance. A touch screen never hovers, so there the
+ * arrow was simply never shown and an external link looked internal; it now
+ * sits in place at rest. (hover: hover) and (pointer: fine) together, since
+ * some Samsung phones report (hover: hover) on their own. */
+@media (hover: hover) and (pointer: fine) {
+  .link-external:hover .link-arrow {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media not ((hover: hover) and (pointer: fine)) {
+  .link-arrow {
+    opacity: 1;
+    transform: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .link-arrow {
@@ -419,8 +434,10 @@ h4 {
 .ui-shot img {
   transition: filter var(--duration-base) var(--ease-out-expo);
 }
-.ui-shot:hover img {
-  filter: none;
+@media (hover: hover) and (pointer: fine) {
+  .ui-shot:hover img {
+    filter: none;
+  }
 }
 
 /* Cross-page fade via the View Transitions API, pure progressive
@@ -762,6 +779,9 @@ html.gsap-active .sd-drift {
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
+    /* Entrance cascades stagger by delay (up to 300ms); with motion reduced
+     * the content should simply be there, not appear in a timed sequence. */
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
