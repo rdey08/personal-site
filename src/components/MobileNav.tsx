@@ -74,7 +74,11 @@ export function MobileNav() {
         aria-expanded={open}
         aria-controls="mobile-nav-panel"
         onClick={() => setOpen((v) => !v)}
-        className="relative inline-flex h-9 w-9 items-center justify-center rounded-sm text-ink-muted after:absolute after:-inset-1 after:content-[''] transition-colors duration-(--duration-fast) hover:bg-paper-sunken hover:text-ink-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        // A visible "Menu" word beside the icon: a bare three-line icon is
+        // the least discoverable way to hide navigation (NN/g). The
+        // accessible name ("Open menu" / "Close menu") contains the visible
+        // word, as WCAG 2.5.3 Label in Name requires.
+        className="relative inline-flex h-9 items-center justify-center gap-1.5 rounded-sm px-2 text-sm font-medium text-ink-muted after:absolute after:-inset-1 after:content-[''] transition-colors duration-(--duration-fast) hover:bg-paper-sunken hover:text-ink-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <svg
           aria-hidden="true"
@@ -91,6 +95,7 @@ export function MobileNav() {
             <path d="M4 7h16M4 12h16M4 17h16" />
           )}
         </svg>
+        <span aria-hidden="true">Menu</span>
       </button>
 
       {open && (
