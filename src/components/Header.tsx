@@ -1,5 +1,4 @@
-// Server shell. Sticky glass header: translucent paper + backdrop blur so
-// content scrolls beneath it. Client islands: NavLinks (active route),
+// Server shell. Sticky header on solid paper. Client islands: NavLinks (active route),
 // ThemeToggle, MobileNav, CommandMenu (data built here, server-side).
 
 import Link from "next/link";
@@ -64,7 +63,12 @@ export function Header() {
     // the sticky header plus a pinned section label covered over a fifth of
     // the screen, so there it scrolls away with the page. relative, not
     // static: the mobile menu panel is positioned from the header.
-    <header className="sticky top-0 z-40 border-b [@media(max-height:500px)]:relative border-line bg-[color-mix(in_srgb,var(--paper)_86%,transparent)] backdrop-blur-md">
+    // Solid paper, no backdrop blur: Safari 26+ colours the strip behind
+    // the iPhone status bar from a sticky element at the top edge, but any
+    // backdrop-filter stops it sampling (WebKit source, as documented by
+    // github.com/andesco/safari-color-tinting), and the page then showed
+    // scrolling above the header (Rupak's iPhone, 2026-12-04).
+    <header className="sticky top-0 z-40 border-b [@media(max-height:500px)]:relative border-line bg-paper">
       <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-4 lg:max-w-5xl lg:px-8">
         {/* Touch targets (WCAG 2.5.5, Apple 44pt): the wordmark gets a 44px
             tall hit area via padding cancelled by negative margin, and the
